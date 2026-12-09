@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Facebook Stay Relevant by 2031? A video explainer visiting three possible futures</title>
+<meta name="claude:search" content="A seven-and-a-half-minute animated video explainer asking whether Facebook can stay relevant by 2031. It sets out what we know, what we anticipate and the challenge, then visits three possible 2031 futures for Facebook (the trusted utility, profitable but ageing, the synthetic feed) with fictional personas, 2031 phone feeds and stakeholder snapshots. It plays like a documentary film: a camera glides across a paper-collage board of report pages with highlighted source summaries, cut-out illustrations and animated charts. Viewers press play, pause, skip by chapter or scrub a timeline. Similar to an explanatory journalism video or motion-graphics essay.">
+
+<style>
+/* =====================================================================
+   TOKENS — one typeface (Helvetica), collage palette
+   ===================================================================== */
+:root{
+  --f:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --board:#cbc1ab; --paper:#ece5d5; --white:#f8f5ed; --card:#fcfbf7;
+  --ink:#151515; --ink2:#6b6457; --yel:#ffe14d; --red:#e2402f; --blue:#2f55a4; --blue2:#9fb2d8;
+  --teal:#1f8a78; --amber:#c98a12; --grey:#8b857a;
+  --ease:cubic-bezier(.16,1,.3,1); --snap:cubic-bezier(.2,1.25,.35,1);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .1' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --noisel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--f)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--board);
+  color:var(--ink);user-select:none;-webkit-font-smoothing:antialiased;font-family:var(--f)}
+#stage *{font-family:var(--f)!important}
+#stage.idle{cursor:none}
+#view{position:absolute;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:24500px;height:14500px;transform-origin:0 0;background:var(--noise),var(--board)}
+.shot{position:absolute;width:1920px;height:1080px}
+.shot.off{visibility:hidden}
+.shot.bg-dark{color:#f1ece1}
+.abs{position:absolute}
+.scrap{position:absolute;box-shadow:8px 10px 0 rgba(40,30,10,.14)}
+.scrap.news{background:linear-gradient(#1c1c1c,#1c1c1c) 7% 7%/55% 22px no-repeat,linear-gradient(#3a3a3a,#3a3a3a) 7% 15%/40% 12px no-repeat,linear-gradient(90deg,transparent 30%,#f1ecdf 30% 34%,transparent 34% 64%,#f1ecdf 64% 68%,transparent 68%),repeating-linear-gradient(#f1ecdf 0 11px,#cdc6b6 11px 15px),#f1ecdf;background-origin:content-box;padding:22px 26px}
+.scrap.grid{background:linear-gradient(rgba(47,85,164,.16) 2px,transparent 2px) 0 0/40px 40px,linear-gradient(90deg,rgba(47,85,164,.16) 2px,transparent 2px) 0 0/40px 40px,#f4f1e8}
+.scrap.ht{background:radial-gradient(rgba(20,20,20,.5) 1.6px,transparent 2.2px) 0 0/9px 9px,var(--c)}
+.scrap.kraft{background:var(--noise),#b99c72}
+.scrap.tp{background:rgba(244,236,200,.82);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.scrap.stk{background:linear-gradient(170deg,#ffe866,#f2cf2c)}
+#wipe{position:absolute;top:-40px;left:0;width:3200px;height:1160px;z-index:23;pointer-events:none;display:none}
+#wipe .wy{position:absolute;left:0;top:0;bottom:0;width:300px;background:var(--yel)}
+#wipe .wp{position:absolute;left:230px;right:0;top:0;bottom:0;background:var(--noise),#e6decb}
+#wipe .wk{position:absolute;left:70px;top:0;bottom:0;width:40px;background:var(--ink)}
+
+/* sheets of paper the shots sit on */
+.sheet{position:absolute;box-shadow:0 0 0 1px rgba(0,0,0,.04),22px 28px 0 rgba(40,30,10,.2)}
+.sheet.paper{background:var(--noise),#ece5d5}
+.sheet.white{background:var(--noise),#f7f4ec}
+.sheet.grid{background:var(--noise),linear-gradient(rgba(47,85,164,.12) 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,rgba(47,85,164,.12) 2px,transparent 2px) 0 0/48px 48px,#f3f0e6}
+.sheet.dark{background:var(--noisel),#161616}
+
+/* screen-space film effects */
+#grain{position:absolute;inset:-80px;z-index:26;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .6s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-26px,16px)}40%{transform:translate(20px,-28px)}60%{transform:translate(-14px,-9px)}80%{transform:translate(28px,22px)}100%{transform:translate(0,0)}}
+#vig{position:absolute;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(25,15,0,.34) 100%)}
+#streak{position:absolute;left:50%;top:50%;width:3400px;height:3400px;z-index:24;pointer-events:none;opacity:0;transform:translate(-50%,-50%);
+  background:repeating-linear-gradient(0deg,transparent 0 37px,rgba(255,255,255,.55) 37px 39px,transparent 39px 83px,rgba(20,20,20,.18) 83px 84px,transparent 84px 131px)}
+
+/* =====================================================================
+   TYPE — Helvetica only; hierarchy from weight, size and tracking
+   ===================================================================== */
+.lab{font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);line-height:1.3}
+.lab.red{color:var(--red)} .lab.yel{color:var(--yel)} .lab.blue{color:var(--blue)} .lab.teal{color:var(--teal)}
+.bg-dark .lab{color:#a59e90} .bg-dark .lab.yel{color:var(--yel)}
+.h{font-weight:800;letter-spacing:-.035em;line-height:.98}
+.mega{font-weight:800;letter-spacing:-.055em;line-height:.85}
+.t{font-size:32px;line-height:1.3;font-weight:400}
+.t b{font-weight:700}
+.cite{font-size:19px;color:var(--ink2);margin-top:14px;font-style:italic}
+.bg-dark .cite{color:#a59e90}
+.center{text-align:center}
+.itag{display:inline-block;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;padding:8px 11px;border:2px solid var(--blue);color:var(--blue);background:rgba(255,255,255,.6)}
+.bg-dark .itag{color:#c9d5ef;border-color:#c9d5ef;background:transparent}
+.ptag{display:inline-block;font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border:2px dashed var(--ink)}
+
+/* highlighter (documents: triggered on the mark; kinetic type: per word) */
+mark.hl,mark.kh{color:inherit;background:linear-gradient(transparent 14%,var(--yel) 14%) no-repeat 0 0/0% 100%;padding:0 .1em;margin:0 -.1em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl.in{animation:hl .7s cubic-bezier(.6,0,.3,1) forwards}
+.kin mark.kh{padding:0 .14em;margin:0 -.14em}
+.in .kin mark.kh,.kin.in mark.kh{animation:hl .26s cubic-bezier(.6,0,.3,1) var(--hd) forwards}
+.bg-dark .kin mark.kh{background-image:linear-gradient(var(--yel),var(--yel));background-position:0 96%;background-size:0% 11%}
+.bg-dark .in .kin mark.kh,.bg-dark .kin.in mark.kh{animation-name:hlu}
+@keyframes hl{to{background-size:100% 100%}}
+@keyframes hlu{to{background-size:100% 11%;color:var(--yel)}}
+
+/* kinetic words */
+.kin .w{display:inline-block;opacity:0;transform:translateY(.35em)}
+.in .kin .w,.kin.in .w{animation:word .55s var(--ease) calc(var(--i) * 90ms) forwards}
+.kin .acc{color:var(--yel)}
+@keyframes word{to{opacity:1;transform:none}}
+
+/* =====================================================================
+   COLLAGE PIECES
+   ===================================================================== */
+.doc{position:relative;background:linear-gradient(162deg,transparent 60%,rgba(70,50,15,.08)),linear-gradient(90deg,rgba(70,50,15,.06),transparent 5%),var(--noise),#fcfbf7;padding:52px 60px 46px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),16px 20px 0 rgba(30,20,5,.17)}
+.doc-h{display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;
+  color:#77705f;border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.doc-p{color:#77705f;flex:none}
+.doc-t{font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1.1;margin-bottom:22px}
+.gk{display:flex;height:12px;margin:15px 0}
+.gk i{display:block;flex:none;height:100%;background:#d6d0c2;border-radius:2px;margin-right:1.4%}
+.doc.sm .gk{height:10px;margin:12px 0}
+.doc-s{font-size:40px;line-height:1.32;font-weight:500;margin:20px 0;letter-spacing:-.01em}
+.doc-c{font-size:18px;color:#77705f;margin-top:20px;font-style:italic}
+.doc.sm{padding:34px 40px 30px}
+.doc.sm .doc-s{font-size:30px;margin:14px 0}
+.doc.sm .doc-h{font-size:14px;margin-bottom:16px}
+.card{position:relative;background:var(--noise),var(--card);padding:30px 34px;box-shadow:12px 16px 0 rgba(30,20,5,.16)}
+.bg-dark .card{color:var(--ink)}
+.sticky{position:relative;background:linear-gradient(170deg,#ffe866,#f5d532);padding:32px 34px;box-shadow:12px 16px 0 rgba(30,20,5,.2);
+  font-weight:700;font-size:38px;line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+.sticky small{display:block;font-weight:400;font-size:26px;line-height:1.3;margin-top:12px;letter-spacing:0}
+.tape{position:absolute;width:140px;height:38px;background:rgba(244,236,200,.8);z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.stamp{display:inline-block;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);
+  border:6px solid var(--red);padding:10px 22px;border-radius:6px;white-space:nowrap;mix-blend-mode:multiply}
+.stamp.amber{color:var(--amber);border-color:var(--amber)}
+.bg-dark .stamp{mix-blend-mode:normal;background:rgba(0,0,0,.25)}
+.chip{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;padding:14px 22px}
+.ct{color:#f3eee3;text-transform:none}
+.csub{font-size:40px;line-height:1.25;color:#b9b2a4;font-weight:400}
+.cblk{width:100%;height:100%;background:radial-gradient(rgba(150,110,0,.22) 1.6px,transparent 2px) 0 0/9px 9px,linear-gradient(170deg,#ffe866,#f2cf2c);display:flex;align-items:flex-end;padding:0 0 26px 30px}
+.cbn{font-size:300px;font-weight:800;letter-spacing:-.07em;line-height:.78;color:var(--ink)}
+.ghost{opacity:0;filter:grayscale(1) brightness(1.15)}
+.ghost.in{animation:ghost 1.6s ease forwards}
+@keyframes ghost{to{opacity:.09}}
+.app{position:relative;width:230px;height:230px;border-radius:54px;display:grid;place-items:center;box-shadow:10px 13px 0 rgba(30,20,5,.18);overflow:hidden}
+.app::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.18) 1.4px,transparent 1.8px);background-size:8px 8px}
+.app svg{position:relative;z-index:1;width:124px;height:124px;fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.appn{font-weight:700;font-size:30px;text-align:center;margin-top:16px;letter-spacing:-.01em}
+.p44{fill:#3d3b36;transition:fill .35s}.p44.lit{fill:var(--yel)}
+.band{background:var(--noisel),#171717;color:#f1ece1;box-shadow:16px 20px 0 rgba(30,20,5,.2)}
+
+/* phone + feed */
+.phone{position:relative;width:100%;height:100%;background:#141414;border-radius:58px;padding:16px;box-shadow:0 0 0 8px #fbfaf6,20px 26px 0 rgba(0,0,0,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#e9e5dc}
+.sbar{height:44px;background:#fbfaf6;display:flex;align-items:center;justify-content:space-between;padding:8px 34px 0;font-size:18px;font-weight:700;color:#151515}
+.sbar span{display:flex;gap:8px;align-items:center}
+.sig{display:flex;gap:3px;align-items:flex-end;height:14px}.sig i{display:block;width:4px;background:#151515;border-radius:1px}
+.bat{display:block;width:30px;height:15px;border:2px solid #151515;border-radius:4px;padding:2px}.bat i{display:block;height:100%;width:70%;background:#151515;border-radius:1px}
+.topb{height:62px;background:#fbfaf6;display:flex;align-items:center;padding:0 20px;gap:12px}
+.topb i{display:block;flex:none;height:34px;width:34px;border-radius:50%;background:#ebe7de}
+.topb .lg{width:104px;height:18px;border-radius:9px;background:var(--blue)}
+.topb .srch{flex:1;height:34px;border-radius:17px}
+.stories{display:flex;gap:12px;padding:10px 14px 12px;background:#fbfaf6;border-bottom:1px solid #dcd6c9}
+.stories i{display:block;flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--blue);box-shadow:inset 0 0 0 3px #fbfaf6}
+.feed{padding:12px}
+.in .feed.scrolling{animation:scroll 14s linear infinite}
+@keyframes scroll{to{transform:translateY(-50%)}}
+.post{position:relative;background:#fbfaf6;border-radius:16px;padding:16px;margin-bottom:12px}
+.ph{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;flex:none}
+.post i.b1,.post i.b2,.post i.b3{display:block;height:11px;border-radius:6px;background:#cfc9bc;margin:6px 0}
+.post i.b2{width:30%;background:#e0dbd0}
+.pimg{position:relative;height:200px;border-radius:12px;margin-top:12px;overflow:hidden}
+.pimg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(20,20,20,.3) 1.3px,transparent 1.7px);background-size:7px 7px}
+.pact{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #e6e1d6;align-items:center}
+.pact svg{width:26px;height:26px;fill:none;stroke:#8b857a;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.pact b{display:block;width:30px;height:9px;border-radius:5px;background:#e0dbd0;margin-right:8px}
+.playb{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:rgba(20,20,20,.62);z-index:1;display:grid;place-items:center}
+.playb svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.aitag{position:absolute;right:12px;top:12px;z-index:2;background:var(--yel);color:var(--ink);font-weight:800;font-size:16px;letter-spacing:.06em;padding:6px 9px;border-radius:5px;box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.aiov{position:absolute;inset:0;z-index:2;clip-path:inset(0 100% 0 0)}
+.aiov.in{animation:wipeC .75s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipeC{to{clip-path:inset(0 0 0 0)}}
+
+/* receipt */
+.rcpt{position:relative;background:var(--noise),#fbfaf6;padding:56px 56px 40px;box-shadow:16px 20px 0 rgba(30,20,5,.18);color:var(--ink)}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;
+  background:linear-gradient(-45deg,transparent 12px,#fbfaf6 0) 0 0/24px 18px,linear-gradient(45deg,transparent 12px,#fbfaf6 0) 0 0/24px 18px}
+.rc-d{border-top:4px dashed var(--ink);margin:30px 0}
+.rc-r{display:flex;justify-content:space-between;font-size:30px;margin:16px 0}
+.rc-l{height:12px;background:#e3ded3;margin:22px 0;border-radius:2px}
+
+/* =====================================================================
+   ENTRANCES (hidden until .in; all CSS so pause freezes them)
+   ===================================================================== */
+.drop,.slam,.wipe,.rise,.fade,.slap,.pop{opacity:0}
+.drop.in{animation:drop .85s var(--snap) both}
+.slam.in{animation:slam .42s var(--snap) both}
+.slap.in{animation:slap .45s cubic-bezier(.2,1.5,.4,1) both}
+.wipe.in{animation:wipe .9s var(--ease) both}
+.rise.in{animation:rise .8s var(--ease) both}
+.fade.in{animation:fadeIn .9s ease both}
+.pop.in{animation:pop .55s var(--snap) both}
+.out{animation:out .55s ease forwards!important}
+@keyframes drop{0%{opacity:0;transform:translateY(-120px) rotate(calc(var(--r,0deg) + 9deg)) scale(1.15)}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes slam{0%{opacity:0;transform:scale(1.5) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes slap{0%{opacity:0;transform:scale(1.7) rotate(calc(var(--r,0deg) - 12deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes wipe{0%{opacity:1;clip-path:inset(-10% 100% -10% 0)}100%{opacity:1;clip-path:inset(-10% -5% -10% 0)}}
+@keyframes rise{0%{opacity:0;transform:translateY(60px) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes out{to{opacity:0;transform:translateY(-16px)}}
+.print{clip-path:inset(0 0 100% 0)}
+.print.in{animation:print 4.4s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes print{to{clip-path:inset(-20px -40px -40px -40px)}}
+.peel.in{animation:peel 1.3s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes peel{0%{transform:rotate(-6deg)}30%{transform:rotate(-14deg) translate(10px,-24px) scale(1.04)}100%{transform:rotate(38deg) translate(560px,-360px) scale(.8);opacity:0}}
+
+/* hand-drawn marks: draw on, then "boil" like hand animation */
+.mk{position:absolute;overflow:visible;pointer-events:none;z-index:5}
+.mk path{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.mk.in path{animation:dash .75s ease-out forwards}
+.mk.in{animation:boil .3s linear .8s infinite}
+.mkw{position:relative;display:inline-block;white-space:nowrap}
+.mkw>.mk:not([data-fx]){left:-9%;top:-34%;width:118%;height:168%}
+.dr{stroke-dasharray:100;stroke-dashoffset:100}
+.dr.in{animation:dash .85s ease-out forwards}
+.ov{pointer-events:none;overflow:visible;z-index:6}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes boil{0%,49%{transform:none}50%,100%{transform:translate(1.5px,-1.2px) rotate(.25deg)}}
+
+/* charts */
+.vb{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--c,var(--blue))}
+.vb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.22) 1.4px,transparent 1.8px);background-size:8px 8px}
+.in .vb,.vb.in{animation:gh 1.3s var(--ease) forwards}
+@keyframes gh{to{height:var(--h)}}
+.hb{position:relative;height:100%;width:0;background:var(--c,var(--blue))}
+.hb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.2) 1.4px,transparent 1.8px);background-size:8px 8px}
+.in .hb{animation:gw 1.4s var(--ease) forwards}
+@keyframes gw{to{width:var(--w)}}
+.sx{transform:scaleX(0)}
+.in .sx{animation:sx 1.2s var(--ease) forwards}
+@keyframes sx{to{transform:scaleX(1)}}
+.gl{position:absolute;border-top:2px dashed rgba(20,20,20,.2)}
+.pp{fill:var(--blue);transition:fill .8s,opacity .8s}
+.pp.gone{fill:#d3cab6} .pp.dim{fill:#aebcdc} .pp.lit{fill:var(--red)}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);border:4px solid #fff;z-index:2;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.pin::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--red);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.mapline{stroke-dasharray:100;stroke-dashoffset:100}
+.in .mapline{animation:dash 2.4s ease-in-out forwards}
+.mapfill{opacity:0}
+.in .mapfill{animation:fadeIn 1.2s ease 1.8s forwards}
+.redact{position:absolute;left:-8px;right:-8px;top:2px;bottom:2px;background:var(--ink);transform-origin:right center}
+.in .redact{animation:unredact .7s cubic-bezier(.7,0,.3,1) .2s forwards}
+@keyframes unredact{to{transform:scaleX(0)}}
+.dimq{filter:opacity(.3) grayscale(.8);transition:filter .8s}
+.soft{filter:opacity(.45);transition:filter .8s}
+.gauge i{display:inline-block;width:28px;height:15px;border:2px solid var(--ink);margin-right:4px}
+.wave{animation:wave 1.1s ease-in-out infinite}
+.wave:nth-of-type(2){animation-delay:.18s} .wave:nth-of-type(3){animation-delay:.36s}
+@keyframes wave{0%,100%{opacity:.25}50%{opacity:1}}
+.gvl{transform-box:view-box;transform-origin:400px 191px;transform:rotate(30deg)}
+.in .gvl{animation:gavel .55s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes gavel{0%{transform:rotate(30deg)}70%{transform:rotate(-3deg)}85%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.sbeam{transform-box:view-box;transform-origin:450px 119px}
+.spL,.spR{transform-box:view-box}
+.tilt .sbeam{animation:sb 1.8s var(--snap) forwards}
+.tilt .spL{animation:spl 1.8s var(--snap) forwards}
+.tilt .spR{animation:spr 1.8s var(--snap) forwards}
+@keyframes sb{to{transform:rotate(-7deg)}}
+@keyframes spl{to{transform:translateY(37px)}}
+@keyframes spr{to{transform:translateY(-37px)}}
+
+/* =====================================================================
+   2031 PIECES — projection tag on dark, provenance chips, persona tags,
+   2031 feed posts and a generic phone home screen
+   ===================================================================== */
+.bg-dark .ptag{color:#f1ece1;border-color:#f1ece1}
+.prov{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:5px;
+  color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.25);white-space:nowrap;line-height:1}
+.prov::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.prov.hu{background:var(--teal)} .prov.ed{background:var(--amber)} .prov.ge{background:var(--red)}
+.post>.prov{position:absolute;right:12px;top:12px;z-index:3}
+.persona{display:inline-block;background:var(--noise),var(--card);border-left:8px solid var(--ink);padding:10px 18px 10px 14px;box-shadow:6px 8px 0 rgba(30,20,5,.18);color:var(--ink);white-space:nowrap}
+.persona b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.persona span{display:block;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:5px}
+.gbig .gauge i{width:46px;height:22px;border-width:3px;margin-right:6px}
+.p31-lab{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:#6b6457;margin-bottom:10px;min-height:20px}
+.p31-lab em{font-style:normal;color:var(--blue)}
+.p31-sub{font-size:13px;font-weight:700;color:#8b857a;margin-top:3px}
+.p31-vid{position:relative;height:330px;border-radius:12px;overflow:hidden}
+.p31-vid::after,.p31-it::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(20,20,20,.3) 1.3px,transparent 1.7px);background-size:7px 7px}
+.p31-bar{position:absolute;left:14px;right:14px;bottom:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);z-index:1}
+.p31-bar i{display:block;width:38%;height:100%;border-radius:3px;background:#fff}
+.p31-cta{margin-top:10px;height:38px;border-radius:9px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center}
+.p31-grp{display:flex;gap:10px;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e6e1d6;font-size:15px;font-weight:700;color:#3a372f}
+.p31-grp i{display:block;flex:none;width:30px;height:30px;border-radius:8px;background:var(--teal)}
+.p31-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p31-it{position:relative;height:118px;border-radius:10px;overflow:hidden}
+.post i.p31-pr{display:block;height:12px;width:46%;border-radius:6px;background:var(--ink);margin:9px 0 4px}
+.p31-ai{background:linear-gradient(165deg,#e7ecf6,#fbfaf6 60%)}
+.bub{max-width:80%;padding:10px 14px;border-radius:16px;font-size:16px;font-weight:700;margin:6px 0}
+.bub.me{margin-left:auto;width:max-content;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bub.ai{background:#e6e1d6;border-bottom-left-radius:4px}
+.p31-chips{display:flex;gap:6px;margin-top:8px}
+.p31-chips span{font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;border:2px solid var(--blue);color:var(--blue)}
+.scr.home{background:radial-gradient(circle at 26% 18%,#ffe14d 0 7%,transparent 8%),linear-gradient(170deg,#e7a598 0%,#c98a12 52%,#5b3a1c 100%)}
+.home .sbar{background:transparent;color:#fbfaf6}
+.home .sig i,.home .bat i{background:#fbfaf6} .home .bat{border-color:#fbfaf6}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px;padding:34px 24px}
+.hgrid .mkw{display:block}
+.tile{position:relative;aspect-ratio:1;border-radius:18px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.tile svg{width:60%;height:60%;fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.tile .badge{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);border:3px solid #fbfaf6}
+.dock{position:absolute;left:16px;right:16px;bottom:18px;border-radius:30px;background:rgba(255,255,255,.32);display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:16px 20px}
+
+/* =====================================================================
+   VIDEO PLAYER UI
+   ===================================================================== */
+#ui{position:absolute;inset:0;z-index:40;pointer-events:none}
+#ui>*{pointer-events:auto}
+#cap{position:absolute;left:60px;bottom:40px;max-width:1400px;font-size:20px;line-height:1.3;color:#f4f0e6;background:rgba(18,18,18,.78);
+  padding:9px 14px;pointer-events:none;transition:bottom .3s ease,opacity .4s;opacity:0}
+#cap.on{opacity:1}
+#ui.show #cap{bottom:112px}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:60px 48px 22px;background:linear-gradient(transparent,rgba(0,0,0,.72));
+  opacity:0;transition:opacity .35s;cursor:default}
+#ui.show #bar{opacity:1}
+#scrub{position:relative;height:22px;display:flex;align-items:center;gap:4px;cursor:pointer}
+#scrub .seg{position:relative;height:6px;background:rgba(255,255,255,.3);transition:height .15s}
+#scrub:hover .seg{height:10px}
+#scrub .seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yel)}
+#tip{position:absolute;bottom:30px;transform:translateX(-50%);background:rgba(18,18,18,.92);color:#fff;font-size:16px;padding:7px 11px;white-space:nowrap;display:none;pointer-events:none}
+#row{display:flex;align-items:center;gap:22px;margin-top:12px;color:#fff}
+#row button{background:none;border:0;padding:0;cursor:pointer;width:40px;height:40px;display:grid;place-items:center}
+#row svg{width:34px;height:34px;fill:#fff}
+#tc{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#chn{font-size:20px;font-weight:700}
+#chn::before{content:"•";margin-right:14px;opacity:.6;font-weight:400}
+#row .sp{flex:1}
+#keys{font-size:15px;opacity:.7;letter-spacing:.02em}
+#bigplay{position:absolute;inset:0;background:rgba(12,12,12,.62);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+#bigplay.on{display:flex}
+.bp-k{font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--yel)}
+.bp-t{font-weight:800;font-size:88px;letter-spacing:-.035em;margin:22px 0 46px;text-align:center;line-height:1}
+.bp-b{width:150px;height:150px;border-radius:50%;background:var(--yel);display:grid;place-items:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.bp-b svg{width:70px;height:70px;fill:var(--ink);margin-left:10px}
+.bp-h{margin-top:30px;font-size:20px;opacity:.75}
+#flash{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:rgba(0,0,0,.55);
+  display:grid;place-items:center;opacity:0;pointer-events:none}
+#flash svg{width:60px;height:60px;fill:#fff}
+#flash.go{animation:flash .7s ease-out forwards}
+@keyframes flash{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dk" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="2.2" fill="#151515"/></pattern>
+      <pattern id="dk2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.3" fill="#151515"/></pattern>
+      <pattern id="db" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="2.2" fill="#2f55a4"/></pattern>
+      <pattern id="dw" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="2" fill="#ffffff"/></pattern>
+      <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#000"/></linearGradient>
+      <radialGradient id="gr" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+      <mask id="mv" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gv)"/></mask>
+      <mask id="mh" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gh)"/></mask>
+      <mask id="mr" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gr)"/></mask>
+      <symbol id="person" viewBox="0 0 60 80"><circle cx="30" cy="17" r="14"/><path d="M6 80 C6 52 16 38 30 38 C44 38 54 52 54 80Z"/></symbol>
+    </defs>
+  </svg>
+  <div id="view"><div id="world"></div></div>
+  <div id="wipe"><div class="wy"></div><div class="wk"></div><div class="wp"></div></div>
+  <div id="streak"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="ui">
+    <div id="cap"></div>
+    <div id="flash"></div>
+    <div id="bigplay">
+      <div class="bp-k">A video explainer · three possible 2031 futures</div>
+      <div class="bp-t">Can Facebook stay<br>relevant by 2031?</div>
+      <div class="bp-b"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="bp-h">Click or press Space to play</div>
+    </div>
+    <div id="bar">
+      <div id="scrub"><div id="tip"></div></div>
+      <div id="row">
+        <button id="pp" aria-label="Play or pause"></button>
+        <span id="tc">0:00 / 0:00</span><span id="chn"></span><span class="sp"></span>
+        <span id="keys">Space play/pause · ← → 5 s · PgUp/PgDn chapter · F full screen</span>
+        <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 4v-4h2v6h-6v-2h4z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   KIT — collage pieces (all generic; no real logos)
+   ===================================================================== */
+let SEED = 7;
+const rnd = () => { SEED = (SEED * 16807) % 2147483647; return (SEED - 1) / 2147483646; };
+const H = (x, y, inner, o = {}) =>
+  `<div class="abs ${o.cls || ""}${o.d ? " par" : ""}"${o.d ? ` data-d="${o.d}"` : ""} style="left:${x}px;top:${y}px;` +
+  `${o.w != null ? `width:${o.w}px;` : ""}${o.h != null ? `height:${o.h}px;` : ""}${o.r != null ? `--r:${o.r}deg;` : ""}${o.style || ""}">${inner}</div>`;
+const tape = (l = 40, rot = -3) => `<i class="tape" style="left:${l}%;top:-19px;transform:rotate(${rot}deg)"></i>`;
+
+function torn() {
+  const n = 24, top = [], bot = [];
+  for (let i = 0; i <= n; i++) top.push(`${(i / n * 100).toFixed(2)}% ${(rnd() * 7).toFixed(1)}px`);
+  for (let i = n; i >= 0; i--) bot.push(`${(i / n * 100).toFixed(2)}% calc(100% - ${(rnd() * 9).toFixed(1)}px)`);
+  return `polygon(${top.concat(bot).join(",")})`;
+}
+/* greeked text: a row of word-shaped blocks, so a page reads as text from a distance without inventing words */
+function greek(max) {
+  let w = 0, h = "";
+  for (;;) { const ww = 2.5 + rnd() * 9.5; if (w + ww > max) break; h += `<i style="width:${ww.toFixed(1)}%"></i>`; w += ww + 1.4; }
+  return `<div class="gk">${h}</div>`;
+}
+/* a report page: greeked text around one sentence that summarises the source (no quotation marks) */
+function doc(o) {
+  const ln = n => Array.from({ length: n }, (_, i) => greek(i === n - 1 ? 45 + rnd() * 30 : 93 + rnd() * 6)).join("");
+  const yr = (o.cite.match(/20\d\d/) || [""])[0];
+  return `<div class="doc ${o.sm ? "sm" : ""}"><div class="doc-h"><span>${o.org}</span><span class="doc-p">${yr}</span></div>` +
+    (o.title ? `<div class="doc-t">${o.title}</div>` : "") + ln(o.pre ?? 3) + `<p class="doc-s">${o.s}</p>` + ln(o.post ?? 4) + `<div class="doc-c">${o.cite}</div></div>`;
+}
+/* hand-drawn ellipse around inline text */
+const MKD = "M 8 14 C 30 -2, 82 -3, 96 15 C 104 31, 70 43, 40 39 C 12 37, -4 26, 12 7";
+const mk = (text, cls) => `<span class="mkw">${text}<svg class="mk ${cls}" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="100" vector-effect="non-scaling-stroke" d="${MKD}"/></svg></span>`;
+function marker(w, h, cls = "", sw = 7) {
+  const d = `M ${w * .1} ${h * .36} C ${w * .3} ${-h * .06}, ${w * .86} ${-h * .03}, ${w * .97} ${h * .42} C ${w * 1.03} ${h * .82}, ${w * .62} ${h * 1.04}, ${w * .32} ${h * .96} C ${w * .02} ${h * .88}, ${-w * .03} ${h * .42}, ${w * .24} ${h * .14}`;
+  return `<svg class="mk ${cls}" style="position:static" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path pathLength="100" d="${d}" style="stroke-width:${sw}px"/></svg>`;
+}
+function arrowPath(x1, y1, x2, y2, bend = 0, cls = "", col = "var(--red)", sw = 7) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const cx = mx - dy / L * bend, cy = my + dx / L * bend, a = Math.atan2(y2 - cy, x2 - cx), h = 28;
+  const h1 = [x2 - h * Math.cos(a - .45), y2 - h * Math.sin(a - .45)], h2 = [x2 - h * Math.cos(a + .45), y2 - h * Math.sin(a + .45)];
+  return `<path class="dr ${cls}" pathLength="100" d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2} M ${h1[0]} ${h1[1]} L ${x2} ${y2} L ${h2[0]} ${h2[1]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+const overlay = p => `<svg class="abs ov" style="left:0;top:0" width="1920" height="1080">${p}</svg>`;
+/* kinetic text: [[words]] = highlighter (yellow underline on dark), {{words}} = yellow accent */
+function kin(text, cls = "") {
+  let i = 0;
+  const html = text.match(/\[\[.*?\]\]|\{\{.*?\}\}|\S+/g).map(p => {
+    if (p.startsWith("[[")) { const ws = p.slice(2, -2).split(" "), d0 = (i + ws.length) * 90 + 300;
+      return ws.map((w, j) => `<span class="w" style="--i:${i++}"><mark class="kh" style="--hd:${d0 + j * 140}ms">${w}</mark></span>`).join(" "); }
+    if (p.startsWith("{{")) return p.slice(2, -2).split(" ").map(w => `<span class="w acc" style="--i:${i++}">${w}</span>`).join(" ");
+    return `<span class="w" style="--i:${i++}">${p}</span>`;
+  }).join(" ");
+  return `<div class="kin ${cls}">${html}</div>`;
+}
+/* cut-out illustration: white paper border + hard shadow drawn from the silhouette */
+const ill = (vw, vh, back, art, w) =>
+  `<svg width="${w}" viewBox="-20 -20 ${vw + 40} ${vh + 40}" style="display:block;overflow:visible">` +
+  `<g transform="translate(13,17)" fill="rgba(30,20,5,.22)" stroke="rgba(30,20,5,.22)" stroke-width="18" stroke-linejoin="round">${back}</g>` +
+  `<g transform="translate(-6,5)" fill="none" stroke="rgba(47,85,164,.4)" stroke-width="22" stroke-linejoin="round">${back}</g>` +
+  `<g fill="#fbfaf6" stroke="#fbfaf6" stroke-width="18" stroke-linejoin="round">${back}</g>${art}</svg>`;
+
+function banknotes(w) {
+  let art = "";
+  for (let k = 0; k < 4; k++) art += `<g transform="translate(${20 + k * 6},${70 - k * 14}) rotate(${-k * 2.5} 190 100)"><rect width="380" height="200" rx="6" fill="#c9d3bd" stroke="#151515" stroke-width="3"/>` +
+    `<rect x="16" y="16" width="348" height="168" fill="none" stroke="#151515" stroke-width="2"/><circle cx="190" cy="100" r="58" fill="url(#dk)" stroke="#151515" stroke-width="3"/>` +
+    `<text x="34" y="62" font-size="36" font-weight="800" fill="#151515">100</text><text x="282" y="166" font-size="36" font-weight="800" fill="#151515">100</text></g>`;
+  art += `<rect x="168" y="10" width="62" height="250" fill="#ffe14d" stroke="#151515" stroke-width="3" transform="rotate(-9 200 140)"/>`;
+  return ill(440, 300, `<rect x="20" y="70" width="400" height="210" rx="8"/><rect x="40" y="20" width="390" height="210" rx="8" transform="rotate(-8 230 130)"/>`, art, w);
+}
+function server(w) {
+  let art = `<rect x="10" y="10" width="240" height="540" rx="10" fill="#2b2b2b" stroke="#151515" stroke-width="4"/>`;
+  for (let i = 0; i < 12; i++) art += `<rect x="30" y="${36 + i * 42}" width="200" height="30" fill="#1b1b1b" stroke="#4a4a4a" stroke-width="2"/>` +
+    `<line x1="44" x2="150" y1="${51 + i * 42}" y2="${51 + i * 42}" stroke="#555" stroke-width="4" stroke-dasharray="6 5"/><circle cx="210" cy="${51 + i * 42}" r="6" fill="${i % 3 ? "#7fd1c3" : "#ffe14d"}"/>`;
+  art += `<rect x="10" y="10" width="240" height="540" fill="url(#dw)" mask="url(#mh)" opacity=".28"/>`;
+  return ill(260, 560, `<rect x="10" y="10" width="240" height="540" rx="10"/>`, art, w);
+}
+function courthouse(w) {
+  let cols = "";
+  for (let i = 0; i < 7; i++) { const x = 66 + i * 78; cols += `<rect x="${x}" y="186" width="42" height="210" fill="#f4efe4" stroke="#151515" stroke-width="3"/><rect x="${x}" y="186" width="16" height="210" fill="url(#dk)" opacity=".8"/>`; }
+  const art = `<rect x="40" y="186" width="560" height="210" fill="url(#dk)" opacity=".55"/>${cols}` +
+    `<polygon points="20,140 320,24 620,140" fill="#ece5d5" stroke="#151515" stroke-width="4"/><polygon points="80,132 320,44 560,132" fill="url(#dk2)"/>` +
+    `<rect x="40" y="140" width="560" height="46" fill="#ece5d5" stroke="#151515" stroke-width="4"/>` +
+    `<rect x="20" y="396" width="600" height="22" fill="#e1d8c4" stroke="#151515" stroke-width="3"/><rect x="0" y="418" width="640" height="22" fill="#d6ccb6" stroke="#151515" stroke-width="3"/><rect x="0" y="440" width="640" height="22" fill="#cdc2aa" stroke="#151515" stroke-width="3"/>`;
+  return ill(640, 470, `<polygon points="20,140 320,24 620,140"/><rect x="40" y="140" width="560" height="270"/><rect x="0" y="400" width="640" height="62"/>`, art, w);
+}
+function gavel(w) {
+  return `<svg width="${w}" viewBox="0 0 440 320" style="display:block;overflow:visible">` +
+    `<rect x="10" y="250" width="230" height="50" rx="8" fill="#9c6339" stroke="#fbfaf6" stroke-width="16"/><rect x="10" y="250" width="230" height="50" rx="8" fill="#9c6339" stroke="#151515" stroke-width="4"/>` +
+    `<rect x="10" y="250" width="230" height="50" fill="url(#dk)" opacity=".35"/>` +
+    `<g class="gvl"><rect x="150" y="178" width="255" height="26" rx="13" fill="#c08a5a" stroke="#fbfaf6" stroke-width="14"/><rect x="40" y="150" width="122" height="96" rx="12" fill="#9c6339" stroke="#fbfaf6" stroke-width="14"/>` +
+    `<rect x="150" y="178" width="255" height="26" rx="13" fill="#c08a5a" stroke="#151515" stroke-width="4"/><rect x="40" y="150" width="122" height="96" rx="12" fill="#9c6339" stroke="#151515" stroke-width="4"/>` +
+    `<rect x="40" y="150" width="122" height="96" fill="url(#dk)" opacity=".35"/><rect x="58" y="150" width="18" height="96" fill="#ffe14d" stroke="#151515" stroke-width="3"/><rect x="126" y="150" width="18" height="96" fill="#ffe14d" stroke="#151515" stroke-width="3"/></g></svg>`;
+}
+function megaphone(w) {
+  const art = `<rect x="20" y="146" width="62" height="104" rx="12" fill="#2b2b2b" stroke="#151515" stroke-width="4"/>` +
+    `<polygon points="76,150 300,40 300,330 76,244" fill="#e2402f" stroke="#151515" stroke-width="4"/><polygon points="76,150 300,40 300,330 76,244" fill="url(#dk)" mask="url(#mv)" opacity=".6"/>` +
+    `<ellipse cx="300" cy="185" rx="48" ry="146" fill="#ece5d5" stroke="#151515" stroke-width="4"/><ellipse cx="300" cy="185" rx="30" ry="112" fill="url(#dk)"/>` +
+    `<path d="M120 236 L140 330 L180 330 L170 225" fill="#2b2b2b" stroke="#151515" stroke-width="4"/>` +
+    [0, 1, 2].map(i => `<path class="wave" d="M ${380 + i * 46} ${120 - i * 26} Q ${420 + i * 60} 185 ${380 + i * 46} ${250 + i * 26}" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round"/>`).join("");
+  return ill(520, 370, `<polygon points="76,150 300,40 300,330 76,244"/><ellipse cx="300" cy="185" rx="48" ry="146"/><rect x="20" y="146" width="62" height="104" rx="12"/><path d="M120 236 L140 330 L180 330 L170 225"/>`, art, w);
+}
+function padlock(w) {
+  const art = `<path d="M75 165 V115 a75 75 0 0 1 150 0 V165" fill="none" stroke="#8b857a" stroke-width="34"/><path d="M75 165 V115 a75 75 0 0 1 150 0 V165" fill="none" stroke="#151515" stroke-width="4" transform="translate(-17 0)"/>` +
+    `<rect x="20" y="160" width="260" height="200" rx="22" fill="#ffe14d" stroke="#151515" stroke-width="4"/><rect x="20" y="160" width="260" height="200" fill="url(#dk)" mask="url(#mv)" opacity=".5"/>` +
+    `<circle cx="150" cy="240" r="24" fill="#151515"/><rect x="140" y="250" width="20" height="60" rx="6" fill="#151515"/>`;
+  return ill(300, 370, `<rect x="20" y="160" width="260" height="200" rx="22"/><path d="M75 165 V115 a75 75 0 0 1 150 0 V165" fill="none" stroke-width="64"/>`, art, w);
+}
+function magnifier(w) {
+  const art = `<rect x="236" y="224" width="44" height="150" rx="14" transform="rotate(-45 258 299)" fill="#2b2b2b" stroke="#151515" stroke-width="4"/>` +
+    `<circle cx="150" cy="150" r="112" fill="#dfe7f4"/><circle cx="150" cy="150" r="112" fill="url(#db)" mask="url(#mr)" opacity=".7"/>` +
+    `<circle cx="150" cy="150" r="112" fill="none" stroke="#2b2b2b" stroke-width="26"/><path d="M95 105 A 70 70 0 0 1 150 80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
+  return ill(360, 360, `<circle cx="150" cy="150" r="126"/><rect x="236" y="224" width="44" height="150" rx="14" transform="rotate(-45 258 299)"/>`, art, w);
+}
+function scaleSvg(w) {
+  return `<svg width="${w}" viewBox="0 0 900 640" style="display:block;overflow:visible">` +
+    `<polygon points="360,620 540,620 500,560 400,560" fill="#3a3a3a" stroke="#151515" stroke-width="4"/><rect x="440" y="110" width="20" height="460" fill="#3a3a3a" stroke="#151515" stroke-width="3"/>` +
+    `<g class="sbeam"><rect x="120" y="110" width="660" height="18" rx="9" fill="#3a3a3a" stroke="#151515" stroke-width="3"/></g>` +
+    `<circle cx="450" cy="100" r="24" fill="#ffe14d" stroke="#151515" stroke-width="4"/>` +
+    [["spL", 150, "NOW", "#c98a12"], ["spR", 750, "LATER", "#2f55a4"]].map(p => `<g class="${p[0]}"><line x1="${p[1]}" y1="119" x2="${p[1] - 80}" y2="340" stroke="#151515" stroke-width="3"/><line x1="${p[1]}" y1="119" x2="${p[1] + 80}" y2="340" stroke="#151515" stroke-width="3"/>` +
+      `<path d="M ${p[1] - 105} 340 Q ${p[1]} 430 ${p[1] + 105} 340 Z" fill="${p[3]}" stroke="#151515" stroke-width="4"/><path d="M ${p[1] - 105} 340 Q ${p[1]} 430 ${p[1] + 105} 340 Z" fill="url(#dk)" opacity=".35"/>` +
+      `<text x="${p[1]}" y="378" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${p[2]}</text></g>`).join("") + `</svg>`;
+}
+function newspapers(w) {
+  let art = "";
+  [[0, 70, -7], [16, 40, 4], [8, 10, -1.5]].forEach((p, k) => {
+    art += `<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]} 200 150)"><rect width="400" height="290" fill="${k === 2 ? "#f4efe3" : "#e4dccb"}" stroke="#151515" stroke-width="3"/>`;
+    if (k === 2) {
+      art += `<rect x="20" y="18" width="360" height="42" fill="#151515"/><text x="200" y="50" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="6" fill="#f4efe3">NEWS</text>` +
+        `<rect x="20" y="74" width="270" height="16" fill="#151515"/><rect x="20" y="98" width="210" height="16" fill="#151515"/>` +
+        `<rect x="20" y="128" width="170" height="140" fill="#cfc6b3" stroke="#151515" stroke-width="2"/><rect x="20" y="128" width="170" height="140" fill="url(#dk)" mask="url(#mr)" opacity=".8"/>`;
+      for (let i = 0; i < 10; i++) art += `<rect x="208" y="${132 + i * 14}" width="${i % 4 === 3 ? 110 : 172}" height="6" fill="#b5ad9c"/>`;
+    }
+    art += `</g>`;
+  });
+  return ill(440, 380, `<rect x="0" y="0" width="440" height="380" rx="10"/>`, art, w);
+}
+function aichip(w) {
+  let art = "";
+  for (let i = 0; i < 6; i++) { const o = 92 + i * 36;
+    art += `<rect x="${o}" y="20" width="16" height="44" fill="#c9c2b2" stroke="#151515" stroke-width="3"/><rect x="${o}" y="296" width="16" height="44" fill="#c9c2b2" stroke="#151515" stroke-width="3"/>` +
+      `<rect x="20" y="${o}" width="44" height="16" fill="#c9c2b2" stroke="#151515" stroke-width="3"/><rect x="296" y="${o}" width="44" height="16" fill="#c9c2b2" stroke="#151515" stroke-width="3"/>`; }
+  art += `<rect x="60" y="60" width="240" height="240" rx="20" fill="#2b2b2b" stroke="#151515" stroke-width="4"/><rect x="60" y="60" width="240" height="240" rx="20" fill="url(#dw)" mask="url(#mh)" opacity=".25"/>` +
+    `<rect x="102" y="102" width="156" height="156" rx="10" fill="#ffe14d" stroke="#151515" stroke-width="4"/><rect x="102" y="102" width="156" height="156" fill="url(#dk)" mask="url(#mv)" opacity=".35"/>` +
+    `<text x="180" y="208" text-anchor="middle" font-size="78" font-weight="800" fill="#151515">AI</text>`;
+  return ill(360, 360, `<rect x="16" y="16" width="328" height="328" rx="24"/>`, art, w);
+}
+function calendar(w, yr = "2031") {
+  let art = `<rect x="10" y="40" width="380" height="400" rx="16" fill="#fbfaf6" stroke="#151515" stroke-width="4"/>` +
+    `<path d="M10 140 V56 a16 16 0 0 1 16 -16 H374 a16 16 0 0 1 16 16 V140 Z" fill="#e2402f" stroke="#151515" stroke-width="4"/><path d="M10 140 V56 H390 V140Z" fill="url(#dk)" mask="url(#mv)" opacity=".35"/>` +
+    `<text x="200" y="110" text-anchor="middle" font-size="44" font-weight="800" letter-spacing="8" fill="#fff">YEAR</text>` +
+    (yr ? `<text x="200" y="330" text-anchor="middle" font-size="150" font-weight="800" letter-spacing="-6" fill="#151515">${yr}</text>` :
+      Array.from({ length: 28 }, (_, i) => `<rect x="${40 + (i % 7) * 47}" y="${166 + Math.floor(i / 7) * 48}" width="34" height="34" fill="#e6e0d2" stroke="#151515" stroke-width="2"/>`).join("")) +
+    `<rect x="96" y="14" width="22" height="58" rx="11" fill="#2b2b2b" stroke="#151515" stroke-width="3"/><rect x="282" y="14" width="22" height="58" rx="11" fill="#2b2b2b" stroke="#151515" stroke-width="3"/>`;
+  for (let i = 0; i < 7; i++) art += `<rect x="${40 + i * 47}" y="370" width="34" height="34" fill="${i === 4 ? "#ffe14d" : "#e6e0d2"}" stroke="#151515" stroke-width="2"/>`;
+  return ill(400, 450, `<rect x="10" y="14" width="380" height="426" rx="16"/>`, art, w);
+}
+function crowd(cols, rows, w, fill = "#9c9686") {
+  let g = `<svg width="${w}" viewBox="0 0 ${cols * 100} ${rows * 125}">`;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) g += `<use href="#person" x="${c * 100 + (r % 2) * 50}" y="${r * 125}" width="80" height="110" fill="${fill}"/>`;
+  return g + `</svg>`;
+}
+const APPI = {
+  person: `<circle cx="50" cy="34" r="16"/><path d="M20 86c0-19 13-29 30-29s30 10 30 29"/>`,
+  camera: `<rect x="14" y="28" width="72" height="54" rx="12"/><circle cx="50" cy="55" r="15"/><path d="M36 28l6-10h16l6 10"/>`,
+  bubble: `<path d="M16 22h68v46H44l-20 15V68h-8z"/><path d="M34 45h32"/>`,
+  plane: `<path d="M12 50L88 16 70 86 50 60z"/><path d="M50 60L88 16"/>`,
+  play: `<rect x="14" y="22" width="72" height="56" rx="14"/><path d="M43 38l20 12-20 12z"/>`
+};
+const app = (name, col, ic) => `<div class="app" style="background:${col}"><svg viewBox="0 0 100 100">${APPI[ic]}</svg></div><div class="appn">${name}</div>`;
+/* Ireland coastline from approximate lon/lat (stylised) */
+const IRL = [[-7.37,55.38],[-6.95,55.24],[-6.15,55.22],[-5.8,54.85],[-5.9,54.65],[-5.45,54.5],[-5.55,54.3],[-6.0,54.05],[-6.3,54.0],[-6.25,53.72],[-6.1,53.4],[-6.0,52.98],[-6.15,52.8],[-6.36,52.17],[-6.93,52.12],[-7.6,52.08],[-7.85,51.95],[-8.3,51.8],[-8.5,51.68],[-9.2,51.5],[-9.8,51.45],[-10.1,51.6],[-9.75,51.8],[-10.3,51.9],[-10.45,52.1],[-9.9,52.25],[-9.9,52.4],[-9.93,52.56],[-9.45,52.7],[-9.45,52.85],[-9.27,53.15],[-9.05,53.25],[-9.4,53.23],[-9.9,53.3],[-10.2,53.4],[-9.9,53.6],[-9.8,53.8],[-10.2,53.95],[-10.0,54.3],[-9.2,54.25],[-8.6,54.3],[-8.3,54.6],[-8.75,54.65],[-8.8,54.72],[-8.45,54.85],[-8.25,55.15],[-7.95,55.2],[-7.62,55.27],[-7.5,55.1]];
+const proj = (lon, lat) => [(lon + 10.6) * .595 * 180, (55.5 - lat) * 180];
+function irelandPath() {
+  const P = IRL.map(p => proj(p[0], p[1])), n = P.length;
+  let d = `M ${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    d += ` C ${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d + " Z";
+}
+/* phone feed */
+const IMG = ["radial-gradient(circle at 72% 28%,#ffe14d 0 9%,transparent 10%),linear-gradient(#a9bbdd 0 54%,#6f8f64 54%)",
+  "radial-gradient(circle at 50% 40%,#d9b48f 0 16%,transparent 17%),radial-gradient(ellipse 42% 40% at 50% 100%,#2f55a4 0 98%,transparent 100%),#e6dbc5",
+  "radial-gradient(circle at 50% 55%,#f6f1e6 0 27%,#cbb995 28% 33%,transparent 34%),#7c5238",
+  "repeating-linear-gradient(90deg,#3a3f4a 0 38px,#59606e 38px 46px,#3a3f4a 46px 70px,#ffe14d 70px 74px)"];
+const AIIMG = "conic-gradient(from 200deg at 58% 42%,#e2402f,#ffb84d,#ffe14d,#7fd1c3,#2f55a4,#9b5de5,#e2402f)";
+function post(k, ai = false, aiov = false) {
+  const av = ["#2f55a4", "#e2402f", "#1f8a78", "#c98a12"][k % 4];
+  return `<div class="post"><div class="ph"><i class="av" style="background:${av}"></i><div style="flex:1"><i class="b1" style="width:${45 + (k * 17) % 35}%"></i><i class="b2"></i></div></div>` +
+    `<i class="b3"></i><i class="b3" style="width:68%"></i><div class="pimg" style="background:${ai ? AIIMG : IMG[k % 4]}">${ai ? `<b class="aitag">AI</b>` : ""}` +
+    (k % 4 === 1 || ai ? `<i class="playb"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i>` : "") +
+    (aiov ? `<div class="aiov k-ai" style="background:${AIIMG}"><b class="aitag">AI-GENERATED</b></div>` : "") + `</div><div class="pact">${PACT}</div></div>`;
+}
+const PACT = [`<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>`, `<path d="M4 5h16v11H10l-5 4v-4H4z"/>`, `<path d="M14 5l6 6-6 6"/><path d="M20 11H10a5 5 0 0 0-5 5v3"/>`]
+  .map(d => `<svg viewBox="0 0 24 24">${d}</svg><b></b>`).join("");
+const STORY = ["#2f55a4", "#e2402f", "#1f8a78", "#c98a12", "#9fb2d8"].map((c, i) => `<i style="background:radial-gradient(circle at 50% 38%,#f6f1e6 0 18%,transparent 19%),radial-gradient(ellipse 40% 38% at 50% 100%,#f6f1e6 0 98%,transparent 100%),${c};${i === 4 ? "border-color:#cfc9bc" : ""}"></i>`).join("");
+const phone = (posts, scroll) => `<div class="phone"><div class="scr"><div class="sbar"><b>9:41</b><span><span class="sig"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:14px"></i></span><span class="bat"><i></i></span></span></div>` +
+  `<div class="topb"><i class="lg"></i><i class="srch"></i><i></i><i></i></div><div class="stories">${STORY}</div><div class="feed${scroll ? " scrolling" : ""}">${posts}</div></div></div>`;
+const donut = (k, col) => `<svg width="460" height="460" viewBox="0 0 460 460"><circle cx="230" cy="230" r="190" fill="none" stroke="rgba(20,20,20,.1)" stroke-width="66"/>` +
+  `<circle class="k-rv${k}" cx="230" cy="230" r="190" fill="none" stroke="${col}" stroke-width="66" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 230 230)"/></svg>`;
+const gauge = (n, col) => `<span class="gauge">${[0, 1, 2, 3, 4].map(i => `<i style="background:${i < n ? col : "transparent"}"></i>`).join("")}</span>`;
+const note = (lab, big, txt, cite, col = "var(--red)") => `<div class="card" style="padding:34px 38px">${tape(38, -4)}<div class="lab" style="color:${col};font-size:30px">${lab}</div>` +
+  `<div class="h" style="font-size:120px;margin-top:12px">${big}</div><div class="t" style="margin-top:8px;font-size:46px;line-height:1.2">${txt}</div><div class="cite" style="font-size:25px">${cite}</div></div>`;
+
+/* ---------------- 2031 helpers ---------------- */
+/* provenance badge chip for a 2031 post: hu = Human-made, ed = AI-edited, ge = AI-generated */
+const PROV = { hu: "Human-made", ed: "AI-edited", ge: "AI-generated" };
+const prov = (k, cls = "") => `<b class="prov ${k} ${cls}">${PROV[k]}</b>`;
+/* persona tag: every person shown in 2031 is fictional and says so on screen */
+const persona = name => `<div class="persona"><b>${name}</b><span>Fictional persona · illustrative</span></div>`;
+/* a generic 2031 feed post: video | ad | market | group | assistant | plain; pv adds a provenance chip that pops in via .k-pv */
+function post2031(kind, pv) {
+  const chip = pv ? prov(pv, "pop k-pv") : "";
+  const hd = (k, sub) => `<div class="ph"><i class="av" style="background:${["#2f55a4", "#e2402f", "#1f8a78", "#c98a12"][k]}"></i><div style="flex:1"><i class="b1" style="width:${38 + k * 9}%"></i>${sub ? `<div class="p31-sub">${sub}</div>` : `<i class="b2"></i>`}</div></div>`;
+  const play = `<i class="playb"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i>`;
+  let h;
+  if (kind === "video") h = `<div class="p31-lab"><span>Suggested for you</span>${pv ? "" : "<em>Follow</em>"}</div><div class="p31-vid" style="background:${IMG[1]}">${play}<div class="p31-bar"><i></i></div></div><div class="pact">${PACT}</div>`;
+  else if (kind === "ad") h = hd(3, "Sponsored") + `<i class="b3" style="width:82%"></i><div class="pimg" style="background:${AIIMG}"><b class="aitag">AI</b></div><div class="p31-cta">Shop now</div>`;
+  else if (kind === "market") h = `<div class="p31-grp"><i style="background:var(--amber)"></i>Marketplace · near you</div><div class="p31-grid">` +
+    [IMG[2], IMG[3]].map(b => `<div><div class="p31-it" style="background:${b}"></div><i class="p31-pr"></i><i class="b3" style="width:72%"></i></div>`).join("") + `</div>`;
+  else if (kind === "group") h = `<div class="p31-grp"><i></i>Local group · Limerick</div>` + hd(2) + `<i class="b3"></i><i class="b3" style="width:62%"></i><div class="pimg" style="height:140px;background:${IMG[0]}"></div><div class="pact">${PACT}</div>`;
+  else if (kind === "assistant") h = `<div class="p31-grp"><i style="background:linear-gradient(135deg,var(--blue),var(--teal))"></i>AI assistant</div><div class="bub me">Plan my week</div>` +
+    `<div class="bub ai"><i class="b3"></i><i class="b3" style="width:72%"></i></div><div class="p31-chips"><span>Mon</span><span>Wed</span><span>Sat</span></div>`;
+  else h = hd(0) + `<i class="b3"></i><i class="b3" style="width:68%"></i><div class="pimg" style="height:170px;background:${IMG[2]}"></div><div class="pact">${PACT}</div>`;
+  return `<div class="post${kind === "assistant" ? " p31-ai" : ""}">${chip}${h}</div>`;
+}
+/* Máire's 2031 feed (fictional persona): shared by the split screen and the closing shot */
+const MAIRE = ["video", "ad", "market", "group", "assistant"].map(k => post2031(k)).join("");
+/* Cian's 2031 home screen (fictional persona): generic tiles; the blue person tile sits untouched, video and messaging apps in the dock carry badges */
+function homescreen() {
+  const T = (bg, ic, x = "") => `<div class="tile" style="background:${bg}">${ic ? `<svg viewBox="0 0 100 100">${APPI[ic]}</svg>` : ""}${x}</div>`;
+  const b = `<i class="badge"></i>`, g = "rgba(255,255,255,.3)";
+  const cells = [T(g), T("#9b5de5", "camera", b), T(g), T(g), T("#c98a12", "plane"), T(g), mk(T("#2f55a4", "person"), "k-fbmk"), T(g), T(g), T(g), T("#1f8a78"), T(g), T(g), T(g), T(g), T(g)];
+  return `<div class="phone"><div class="scr home"><div class="sbar"><b>9:41</b><span><span class="sig"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:14px"></i></span><span class="bat"><i></i></span></span></div>` +
+    `<div class="hgrid">${cells.join("")}</div><div class="dock">${T("#e2402f", "play", b)}${T("#1f8a78", "bubble", b)}${T("#151515", "play", b)}${T("#2f55a4", "bubble", b)}</div></div></div>`;
+}
+/* header for a 2031 future scene: "Future n · kind" label over the scenario name */
+const fhead = (n, kind, name, col) => `<div class="lab" style="color:${col};font-size:24px">Future ${n} · ${kind}</div><div class="h" style="font-size:72px;margin-top:6px;white-space:nowrap">${name}</div>`;
+/* plausibility card for a 2031 future: gauge (n of 5), label, one-line reason, evidence */
+const plaus = (n, col, label, txt, cite) => `<div class="card" style="border:4px solid ${col};padding:24px 30px">${tape(42, 2)}<div class="lab" style="color:${col}">Plausibility</div>` +
+  `<div class="gbig" style="display:flex;align-items:center;gap:14px;margin-top:10px">${gauge(n, col)}<b style="font-size:34px;color:${col}">${label}</b></div>` +
+  `<div class="t" style="font-size:28px;margin-top:12px;line-height:1.25">${txt}</div><div class="cite" style="font-size:17px;margin-top:8px">${cite}</div></div>`;
+/* small "Today" evidence note that shows what a 2031 picture extends */
+const today = (txt, cite, col = "var(--blue)") => `<div class="card" style="padding:18px 22px;border-left:8px solid ${col}"><div class="lab" style="font-size:16px;color:${col}">Today · what this extends</div>` +
+  `<div class="t" style="font-size:25px;margin-top:6px;line-height:1.25">${txt}</div><div class="cite" style="font-size:16px;margin-top:8px">${cite}</div></div>`;
+/* the 2×2 scenario matrix (trust in the feed × youth renewal); mode "scenes" = neutral descriptions, "verdict" = plausibility gauges */
+function quad2x2(s, X0, Y0, W, Hh, mode) {
+  const V = mode === "verdict";
+  s.add(X0, Y0 + Hh / 2 - 3, `<div style="width:${W}px;height:6px;background:var(--ink)"></div>`, { cls: "wipe k-ax" });
+  s.add(X0 + W / 2 - 3, Y0, `<div style="width:6px;height:${Hh}px;background:var(--ink)"></div>`, { cls: "fade k-ax" });
+  s.add(X0, Y0 + Hh + 16, `<div class="lab" style="display:flex;justify-content:space-between;width:${W}px"><span>← erodes</span><b style="color:var(--ink)">Trust in the feed</b><span>holds →</span></div>`, { cls: "fade k-al" });
+  s.add(X0 - 48, Y0 + Hh / 2, `<div class="lab" style="transform:translate(-50%,-50%) rotate(-90deg);display:flex;justify-content:space-between;width:${Hh}px"><span>← fails</span><b style="color:var(--ink)">Youth renewal</b><span>returns →</span></div>`, { cls: "fade k-al" });
+  const Q = [["tr", X0 + W / 2, Y0, "var(--teal)", "Optimistic", "The trusted utility", 2, "Medium–Low", "Trust holds and young people come back for practical tasks."],
+    ["br", X0 + W / 2, Y0 + Hh / 2, "var(--amber)", "Middle-ground", "Profitable but ageing", 4, "High", "Revenue keeps growing while the audience keeps getting older."],
+    ["bl", X0, Y0 + Hh / 2, "var(--red)", "Pessimistic", "The synthetic feed", 2, "Low–Medium", "AI content floods the feed; trust and advertisers drain away."],
+    ["tl", X0, Y0, "var(--grey)", "Wildcard", "Engaging but untrusted", 0, "Not developed", "AI video wins young users while trust falls."]];
+  Q.forEach(q => s.add(q[1] + 26, q[2] + 28, `<div class="lab" style="color:${q[3]}">${q[4]}</div><div class="h" style="font-size:${V ? 40 : 52}px;margin-top:10px">${q[5]}</div>` +
+    (V ? (q[6] ? `<div style="margin-top:14px;white-space:nowrap">${gauge(q[6], q[3])}<b style="display:block;margin-top:6px;font-size:22px;color:${q[3]}">${q[7]}</b></div>` : `<div class="ptag" style="margin-top:14px">${q[7]}</div>`)
+       : `<div class="t" style="font-size:25px;margin-top:12px;line-height:1.25">${q[8]}</div>` + (q[6] ? "" : `<div class="ptag" style="margin-top:12px">Wildcard · not developed</div>`)),
+    { w: W / 2 - 52, cls: `rise k-q k-q-${q[0]}` }));
+}
+
+/* =====================================================================
+   THE FILM — shots placed on one big collage board; the camera flies between them.
+   Every figure is taken from the poster's DATA (index.html). Document pages are
+   summaries of the source (never in quotation marks), credited with "Source:".
+   2031 scenes are projections: each shows a Projection tag, names the evidence it
+   extends in its caption, and uses only today's figures (labelled) or existing signposts.
+   ===================================================================== */
+const CH = ["Cold open", "What we know", "What we anticipate", "The challenge", "What we envisage: 2031", "Implications"];
+const CHART = [null,
+  () => crowd(6, 5, 720, "#d8d2c4"),
+  () => `<div style="width:400px;height:820px">${phone(post(0) + post(1, true) + post(2), false)}</div>`,
+  () => scaleSvg(820),
+  () => calendar(560, "2031"),
+  () => megaphone(720)];
+/* chapter card: torn yellow block with the number, big title, faint chapter illustration behind; arrives under a paper wipe */
+function chapterShot(n, at, title, sub) {
+  const plain = title.replace(/&amp;/g, "&"), fs = plain.length > 20 ? 92 : plain.length > 13 ? 112 : plain.length > 11 ? 140 : 170;
+  return { ch: CH[n], dur: 5200, at, bg: "dark", tr: "cut", cam0: { x: 960, y: 540, z: 1 }, src: `Chapter ${n} · ${plain}`, build(s) {
+    s.add(1150, 60, CHART[n](), { cls: "ghost k-c5", d: .8 });
+    s.add(150, 220, `<div class="cblk" style="clip-path:${torn()}"><div class="cbn">0${n}</div></div>`, { w: 440, h: 620, cls: "slap k-c4", r: -3 });
+    s.add(680, 300, `<div class="chip">Chapter ${n}</div>`, { cls: "wipe k-c1" });
+    s.add(680, 380, kin(title, "h ct"), { w: 1180, cls: "k-c2", style: `font-size:${fs}px;white-space:nowrap` });
+    s.add(684, 380 + fs + 50, `<div class="csub">${sub}</div>`, { w: 1080, cls: "rise k-c3" });
+    s.on(150, ".k-c5"); s.on(250, ".k-c4"); s.on(600, ".k-c1"); s.on(800, ".k-c2"); s.on(1800, ".k-c3");
+    s.cam(300, { x: 990, y: 540, z: 1.06 }, 4900, "lin");
+  }};
+}
+
+const SHOTS = [
+/* ---------------- COLD OPEN ---------------- */
+{ ch: CH[0], dur: 9500, at: [0, 0], bg: "dark", tr: "cut", cam0: { x: 960, y: 540, z: .92 }, src: "Meta Platforms, 2026b",
+  build(s) {
+    let posts = ""; for (let k = 0; k < 6; k++) posts += post(k, k === 3 || k === 5);
+    s.add(750, 95, phone(posts + posts, true), { w: 420, h: 890, cls: "rise k-ph" });
+    s.add(230, 300, kin("Every day, {{3.64 billion}} people open Meta's apps.", "h"), { w: 470, cls: "k-a", style: "font-size:64px" });
+    s.add(1230, 300, kin("But the feed is changing. So are the people using it.", "h"), { w: 470, cls: "k-b", style: "font-size:64px" });
+    [[1080, 250, -8], [790, 560, 6], [1020, 780, -4]].forEach((p, i) => s.add(p[0], p[1], `<b class="aitag" style="position:static;font-size:26px;padding:10px 14px">AI-GENERATED</b>`, { cls: `slap k-st${i}`, r: p[2] }));
+    s.cam(300, { x: 960, y: 520, z: 1.2 }, 9000, "io");
+    s.on(200, ".k-ph"); s.on(1400, ".k-a");
+    [4600, 5100, 5600].forEach((t, i) => s.on(t, `.k-st${i}`));
+    s.on(6000, ".k-b");
+  }},
+{ ch: CH[0], dur: 9500, at: [0, 0], tr: "slow", cam0: { x: 960, y: 540, z: .5 }, src: "Pew Research Center, 2025; RISJ, 2026; Meta Platforms, 2026b",
+  build(s) {
+    s.add(-340, -350, kin("Three forces are driving this.", "h"), { w: 2600, cls: "k-h", style: "font-size:170px;text-align:center" });
+    s.add(-660, 20, note("01 · Ageing users", "31%", "of US teens use Facebook, compared with <b>80%</b> of adults aged 30 to 49", "Pew Research Center, 2025"), { w: 720, cls: "drop k-n0", r: -3 });
+    s.add(-640, 600, note("02 · The AI feed", "62%", "worry about what's real or fake online", "RISJ, 2026", "var(--blue)"), { w: 720, cls: "drop k-n1", r: 2 });
+    s.add(1880, 250, note("03 · Ad pressure", "US$63.1bn", "in ad revenue in one quarter, built on data that is getting harder to collect", "Meta Platforms, 2026b", "var(--teal)"), { w: 720, cls: "drop k-n2", r: 3 });
+    s.add(0, 0, overlay(arrowPath(80, 280, 200, 380, 40, "k-a0") + arrowPath(100, 860, 210, 760, -40, "k-a1") + arrowPath(1870, 520, 1730, 580, 30, "k-a2")));
+    s.cam(2950, { x: 960, y: 545, z: .57 }, 6400, "lin");
+    s.on(3000, ".k-h"); s.on(3300, ".k-n0"); s.on(3900, ".k-n1"); s.on(4500, ".k-n2");
+    s.on(3800, ".k-a0"); s.on(4400, ".k-a1"); s.on(5000, ".k-a2");
+  }},
+{ ch: CH[0], dur: 9500, at: [1, 0], bg: "white", tr: "whip", src: "A futures analysis · evidence as of December 2026",
+  build(s) {
+    s.add(160, 250, `<div class="lab red">A futures analysis · evidence as of December 2026</div>`, { cls: "wipe k-l" });
+    s.add(160, 310, kin("Can Facebook reinvent itself to stay relevant by [[2031?]]", "h"), { w: 1600, cls: "k-t", style: "font-size:124px" });
+    s.add(160, 730, `<div class="t" style="font-size:44px;color:var(--ink2)">Facebook is still huge and still profitable.<br>But what will it look like in 2031?</div>`, { w: 1300, cls: "rise k-s" });
+    s.add(1480, 620, magnifier(360), { cls: "drop k-m", r: 8, d: 1.25 });
+    s.cam(1200, { x: 900, y: 520, z: 1.08 }, 8200, "io");
+    s.on(1200, ".k-l"); s.on(1400, ".k-t"); s.on(4000, ".k-s"); s.on(5000, ".k-m");
+  }},
+
+/* ---------------- CH.1 WHAT WE KNOW ---------------- */
+chapterShot(1, [2, 0], "What we know", "Meta has never been bigger or richer. Its users are getting older."),
+{ ch: CH[1], dur: 7000, at: [3, 1], bg: "dark", tr: "cut", cam0: { x: 900, y: 540, z: 1.8 }, src: "Meta Platforms, 2026b · Family of Apps daily active people, September 2026",
+  build(s) {
+    let crowd = `<svg width="2600" height="760" viewBox="0 0 2600 760">`;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 26; c++) crowd += `<use href="#person" x="${c * 100 + (r % 2) * 50}" y="${r * 125}" width="80" height="110" fill="${(r * 26 + c) % 7 === 0 ? "#30436b" : "#2a2a2a"}"/>`;
+    s.add(-340, 470, crowd + `</svg>`, { cls: "rise k-cr", d: .72 });
+    s.add(0, 180, `<div class="mega center k-n" style="font-size:330px;color:#f6f2e8">0</div>`, { w: 1920, cls: "fade k-big" });
+    s.add(0, 500, `<div class="t center" style="font-size:48px;font-weight:700">people use Meta's apps every day</div><div class="lab yel center" style="margin-top:16px">Family of Apps daily active people · September 2026</div>`, { w: 1920, cls: "rise k-l" });
+    s.cam(80, { x: 900, y: 540, z: 1 }, 1700, "out");
+    s.cam(1800, { x: 1030, y: 540, z: 1.03 }, 5100, "lin");
+    s.on(100, ".k-cr"); s.on(300, ".k-big"); s.count(500, ".k-n", 3.64, { dec: 2, suf: "bn", dur: 2200 }); s.on(2400, ".k-l");
+  }},
+{ ch: CH[1], dur: 10500, at: [4, 1], bg: "grid", sheet: [-90, -640, 2100, 1800], tr: "whip", cam0: { x: 900, y: 640, z: 1.05 }, src: "Meta Platforms, 2026a (Form 10-K), 2026b",
+  build(s) {
+    const B = 980, k = 6.0, X1 = 440, X2 = 1060;
+    let g = "";
+    [0, 50, 100, 150, 200].forEach(v => g += H(390, B - v * k, `<div class="gl" style="width:1150px"></div><div class="lab" style="position:absolute;left:-84px;top:-18px;font-size:30px">${v}</div>`));
+    s.add(0, 0, g, { cls: "fade k-g" });
+    s.add(400, 170, `<div class="lab blue" style="font-size:30px">Family of Apps<br>ad revenue · US$ bn</div>`, { cls: "wipe k-tl" });
+    s.add(X1, B - 63.1 * k, `<div class="vb" style="--h:${63.1 * k}px;--c:var(--blue2)"></div>`, { w: 300, h: 63.1 * k, cls: "k-b1" });
+    s.add(X2, B - 196.2 * k, `<div class="vb" style="--h:${196.2 * k}px;--c:var(--blue);animation-duration:2.6s;animation-timing-function:cubic-bezier(.65,0,.35,1)"></div>`, { w: 300, h: 196.2 * k, cls: "k-b2" });
+    s.add(X1, B - 63.1 * k - 190, `<div class="h k-v1" style="font-size:110px">0</div><div class="lab teal" style="font-size:30px;margin-top:10px">▲ +26% year on year</div>`, { w: 600, cls: "rise k-l1" });
+    s.add(X2, B - 196.2 * k - 200, `<div class="h k-v2" style="font-size:120px">0</div><div class="lab teal" style="font-size:30px;margin-top:10px">▲ +22% on 2024</div>`, { w: 680, cls: "rise k-l2" });
+    s.add(X1, B + 18, `<div class="lab" style="font-size:30px">Q3 2026 · one quarter</div>`, { w: 520, cls: "fade k-x1" });
+    s.add(X2, B + 18, `<div class="lab" style="font-size:30px">FY2025 · full year</div>`, { w: 520, cls: "fade k-x2" });
+    s.add(0, 0, `<div class="abs" style="left:380px;top:${B}px;width:1170px;border-top:5px solid var(--ink)"></div>`);
+    s.add(1460, 600, banknotes(460), { cls: "drop k-bn", r: -6, d: 1.3 });
+    s.on(1200, ".k-g"); s.on(1250, ".k-tl"); s.on(1400, ".k-b1"); s.on(1400, ".k-x1");
+    s.on(2300, ".k-l1"); s.count(2300, ".k-v1", 63.1, { dec: 1, pre: "US$", suf: "bn" });
+    s.cam(3000, { x: 1210, y: 700, z: 1.05 }, 1000, "io");
+    s.on(3600, ".k-b2"); s.on(3600, ".k-x2"); s.cam(3600, { x: 1210, y: -195, z: 1.05 }, 2600, "io");
+    s.on(5800, ".k-l2"); s.count(5800, ".k-v2", 196.2, { dec: 1, pre: "US$", suf: "bn", dur: 1500 });
+    s.cam(7700, { x: 1010, y: 315, z: .69 }, 2200, "io"); s.on(8000, ".k-bn");
+  }},
+{ ch: CH[1], dur: 10500, at: [5, 1], bg: "white", tr: "whip", src: "Meta Platforms, 2026a (Form 10-K)",
+  build(s) {
+    s.add(110, 190, doc({ org: "Meta Platforms, Inc. · Form 10-K", title: "Key metrics",
+      s: `We report user and revenue metrics for our ${mk("Family of Apps", "k-mk")} as a whole.`, cite: "Source: Meta Platforms, 2026a" }), { w: 880, cls: "drop k-doc", r: 1.2 });
+    [["Facebook", "var(--blue)", "person"], ["Instagram", "var(--red)", "camera"], ["WhatsApp", "var(--teal)", "bubble"], ["Messenger", "var(--amber)", "plane"]]
+      .forEach((a, i) => s.add(1150 + (i % 2) * 330, 150 + Math.floor(i / 2) * 340, app(a[0], a[1], a[2]), { w: 230, cls: `rise k-t${i}`, r: [-3, 2, 2, -2][i] }));
+    s.add(1020, 40, marker(860, 860, "k-loop", 8), {});
+    s.add(1200, 905, `<div class="h" style="font-size:54px;color:var(--red)">One reported total</div>`, { cls: "slam k-fl", r: -2 });
+    s.add(560, 790, `<div class="sticky" style="font-size:34px">${tape(36, 3)}Facebook on its own?<small>Meta doesn't report it. It gives one total for all its apps.</small></div>`, { w: 480, cls: "slap k-st", r: -4 });
+    s.on(1200, ".k-doc");
+    s.cam(1300, { x: 600, y: 480, z: 1.4 }, 1800, "io"); s.on(2800, ".k-mk");
+    s.cam(3700, { x: 960, y: 530, z: .96 }, 1300, "io");
+    [0, 1, 2, 3].forEach(i => s.on(4000 + i * 180, `.k-t${i}`));
+    s.on(4700, ".k-loop"); s.on(5100, ".k-fl"); s.on(5400, ".k-st");
+  }},
+{ ch: CH[1], dur: 13500, at: [6, 1], bg: "paper", tr: "whip", cam0: { x: 470, y: 480, z: 1.5 }, src: "Kemp, 2026 (DataReportal, Digital 2027: Ireland); RISJ, 2026 (Digital News Report)",
+  build(s) {
+    const d = irelandPath();
+    const pins = [[-6.26, 53.35, "Dublin"], [-8.47, 51.9, "Cork"], [-9.05, 53.27, "Galway"], [-8.63, 52.66, "Limerick"], [-7.11, 52.26, "Waterford"]];
+    s.add(180, 120, `<svg width="560" height="740" viewBox="0 0 560 740" overflow="visible"><path class="mapfill" d="${d}" fill="#d9cfb8"/><path class="mapfill" d="${d}" fill="url(#dk2)" opacity=".35"/>` +
+      `<path class="mapline" pathLength="100" d="${d}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>`, { w: 560, h: 740, cls: "k-map" });
+    pins.forEach((p, i) => { const q = proj(p[0], p[1]); s.add(180 + q[0], 120 + q[1], `<i class="pin" style="position:absolute"></i><span style="position:absolute;left:20px;top:-13px;font-size:20px;font-weight:700;white-space:nowrap">${p[2]}</span>`, { cls: `drop k-pin` }); });
+    s.add(330, 880, `<div class="lab">Ireland</div>`, { cls: "fade k-ml" });
+    s.add(900, 130, `<div class="lab blue">Facebook ad reach · Ireland</div><div class="mega k-n" style="font-size:250px;margin-top:10px">0</div><div class="t" style="font-size:42px;margin-top:6px">people, or <b>60.8%</b> of the population</div>`, { w: 960, cls: "rise k-r" });
+    s.add(900, 520, `<div class="h" style="font-size:58px;color:var(--red)">${mk("▼ −1.9% (−50,000) in a year", "k-mk")}</div>`, { cls: "slam k-dl" });
+    s.add(1470, 640, `<div class="sticky" style="font-size:34px">${tape(30, -2)}Ad reach isn't daily&nbsp;use<small>Small dips can reflect data corrections.</small></div>`, { w: 400, cls: "slap k-st", r: -4 });
+    s.add(870, 660, `<div class="card" style="clip-path:${torn()};background:var(--noise),#f3eee2">${tape(45, 2)}<div class="lab">Reuters Institute · Digital News Report 2026</div>` +
+      `<div class="t" style="margin-top:12px;font-size:34px"><mark class="hl k-hl">33%</mark> of people in Ireland use Facebook for news each week, more than any other platform. Worldwide it's 43%.</div><div class="cite">Source: RISJ, 2026</div></div>`, { w: 560, cls: "drop k-news", r: 1 });
+    s.on(1200, ".k-map"); s.cls(2600, ".k-pin", "in", 200); s.on(2800, ".k-ml");
+    s.cam(2800, { x: 960, y: 540, z: 1 }, 1700, "io");
+    s.on(3300, ".k-r"); s.count(3500, ".k-n", 2.55, { dec: 2, suf: "m", dur: 1600 });
+    s.on(5200, ".k-dl"); s.on(5800, ".k-mk"); s.on(6400, ".k-st");
+    s.cam(7200, { x: 1120, y: 600, z: 1.1 }, 1500, "io"); s.on(7400, ".k-news"); s.on(8400, ".k-hl");
+  }},
+{ ch: CH[1], dur: 15000, at: [5, 2], bg: "paper", tr: "whip", src: "Pew Research Center, 2025 (US teens 13–17, n = 1,458); Meta Platforms, 2026a (Form 10-K, risk factors)",
+  build(s) {
+    const order = Array.from({ length: 100 }, (_, i) => i); SEED = 42;
+    for (let i = 99; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const rank = {}; order.forEach((v, i) => rank[v] = i);
+    let g = `<svg width="840" height="840" viewBox="0 0 840 840">`, red = -1;
+    for (let i = 0; i < 100; i++) { const r = rank[i]; if (r < 3 && red < 0) red = i;
+      g += `<use href="#person" class="pp ${r < 31 ? "u" : "nu"}${r < 20 ? " d" : ""}${r < 3 ? " c" : ""}" x="${(i % 10) * 84 + 8}" y="${Math.floor(i / 10) * 84 + 2}" width="68" height="80"/>`; }
+    s.add(1000, 120, g + `</svg>`, { cls: "fade k-g" });
+    s.add(1000, 76, `<div class="lab">Each figure = 1% of US teens aged 13–17</div>`, { cls: "fade k-gl" });
+    const row = (y, k, label, col) => s.add(140, y, `<div class="mega k-n${k}" style="font-size:190px;color:${col}">0%</div><div class="t" style="font-size:40px;margin-top:4px">${label}</div>`, { w: 800, cls: `rise k-r${k}` });
+    row(130, 1, "use Facebook <b>at all</b>", "var(--blue)");
+    row(430, 2, "use it <b>every day</b>", "var(--blue)");
+    row(730, 3, "use it <b>almost constantly</b>", "var(--red)");
+    /* sticky (the 10-K's competition point) goes on the half of the grid away from the highlighted figure */
+    const rc = red % 10, rr = Math.floor(red / 10);
+    s.add(rc >= 5 ? 1010 : 1440, rr < 5 ? 600 : 130, `<div class="sticky" style="font-size:32px">${tape(38, -3)}Where do they go?<small style="font-size:24px">Meta's own 10-K warns that younger users may choose substitutes such as TikTok.</small>` +
+      `<div class="cite" style="font-size:17px;margin-top:10px;color:#5a4a10">Source: Meta Platforms, 2026a</div></div>`, { w: 400, cls: "slap k-sub", r: rc >= 5 ? -3 : 3 });
+    s.cam(1200, { x: 1000, y: 540, z: 1.06 }, 11500, "lin");
+    s.on(1200, ".k-g"); s.on(1300, ".k-gl");
+    s.on(1500, ".k-r1"); s.count(1600, ".k-n1", 31, { suf: "%" }); s.cls(2400, ".pp.nu", "gone");
+    s.on(4300, ".k-r2"); s.count(4400, ".k-n2", 20, { suf: "%" }); s.cls(5000, ".pp.u:not(.d)", "dim");
+    s.on(6600, ".k-r3"); s.count(6700, ".k-n3", 3, { suf: "%", dur: 700 }); s.cls(7300, ".pp.d:not(.c)", "dim"); s.cls(7300, ".pp.c", "lit");
+    s.on(8200, ".k-sub");
+    s.cam(13200, { x: 1000 + (red % 10) * 84 + 42, y: 120 + Math.floor(red / 10) * 84 + 40, z: 9 }, 1800, "in");
+  }},
+{ ch: CH[1], dur: 10500, at: [2, 2], bg: "grid", tr: "whip", cam0: { x: 660, y: 600, z: 1.2 }, src: "Pew Research Center, 2025; Gottfried & Park, 2025 (US adults, n = 5,022)",
+  build(s) {
+    const B = [[300, 31, "var(--red)", "US teens 13–17"], [860, 71, "var(--blue2)", "All US adults"], [1420, 80, "var(--blue)", "US adults 30–49 (the peak)"]];
+    s.add(300, 120, `<div class="lab blue">Share who use Facebook · United States</div>`, { cls: "wipe k-tl" });
+    B.forEach((b, i) => { const h = b[1] * 8;
+      s.add(b[0], 900 - h, `<div class="vb" style="--h:${h}px;--c:${b[2]}"></div>`, { w: 300, h, cls: `k-b${i}` });
+      s.add(b[0], 900 - h - 130, `<div class="mega k-v${i}" style="font-size:120px">0%</div>`, { w: 320, cls: `rise k-vl${i}` });
+      s.add(b[0], 918, `<div class="lab" style="font-size:24px;white-space:nowrap">${b[3]}</div>`, { cls: `fade k-x${i}` }); });
+    s.add(0, 0, `<div class="abs" style="left:260px;top:900px;width:1500px;border-top:5px solid var(--ink)"></div>`);
+    s.add(0, 0, overlay(`<path class="dr k-ln" pathLength="100" d="M 600 652 L 1790 652" stroke="var(--red)" stroke-width="4" stroke-dasharray="1 0" fill="none"/>` + arrowPath(1790, 648, 1790, 266, 0, "k-ar")));
+    s.add(1810, 400, `<div class="h" style="font-size:46px;color:var(--red);line-height:1">49-pt<br>gap</div>`, { cls: "slam k-gp" });
+    s.on(1200, ".k-tl");
+    B.forEach((b, i) => { const t0 = [1300, 2900, 4500][i];
+      if (i) s.cam(t0 - 400, { x: [660, 960, 1080][i], y: [600, 560, 536][i], z: [1.2, 1.2, 1][i] }, 1300, "io");
+      s.on(t0, `.k-b${i}`); s.on(t0, `.k-x${i}`); s.on(t0 + 900, `.k-vl${i}`); s.count(t0 + 900, `.k-v${i}`, b[1], { suf: "%", dur: 900 }); });
+    s.cam(6100, { x: 1060, y: 540, z: .96 }, 1600, "io");
+    s.on(6900, ".k-ln"); s.on(7400, ".k-ar"); s.on(7900, ".k-gp");
+  }},
+{ ch: CH[1], dur: 10000, at: [1, 2], bg: "dark", tr: "whip", src: "Analysis based on Pew Research Center, 2025; RISJ, 2026",
+  build(s) {
+    s.add(160, 170, kin("Facebook isn't only for older people.", "h"), { w: 1600, cls: "k-a", style: "font-size:96px" });
+    s.add(160, 420, kin("But it is becoming a platform for the [[middle-aged and older.]]", "h"), { w: 1600, cls: "k-b", style: "font-size:96px" });
+    s.add(160, 700, `<span class="itag">Analysis</span>`, { cls: "fade k-i" });
+    s.add(1070, 760, `<div class="card" style="clip-path:${torn()}">${tape(44, 2)}<div class="lab">Reuters Institute · Digital News Report 2026</div>` +
+      `<div class="t" style="font-size:30px;margin-top:10px">Facebook's news growth came from the <mark class="hl k-hl">45+</mark>. No significant growth among 18–24s.</div><div class="cite">Source: RISJ, 2026</div></div>`, { w: 720, cls: "drop k-c", r: -1.5 });
+    s.cam(1300, { x: 990, y: 560, z: 1.06 }, 8500, "lin");
+    s.on(1200, ".k-a"); s.on(2300, ".k-b"); s.on(3700, ".k-i"); s.on(4000, ".k-c"); s.on(5000, ".k-hl");
+  }},
+
+/* ---------------- CH.2 WHAT WE ANTICIPATE ---------------- */
+chapterShot(2, [1, 3], "What we anticipate", "More AI in the feed and in the ads. Less trust. A very big bill."),
+{ ch: CH[2], dur: 10000, at: [2, 3], bg: "paper", tr: "whip", cam0: { x: 560, y: 540, z: 1.15 }, src: "Meta Platforms, 2026b (Q3 2026 earnings call)",
+  build(s) {
+    let posts = ""; for (let k = 0; k < 3; k++) posts += post(k, false, true);
+    s.add(140, 100, phone(posts, false), { w: 420, h: 880, cls: "rise k-ph" });
+    s.add(720, 170, `<div class="lab teal">Engagement</div>`, { cls: "fade k-ch" });
+    let gl = ""; for (let i = 0; i < 4; i++) gl += `<line x1="720" x2="1820" y1="${260 + i * 160}" y2="${260 + i * 160}" stroke="rgba(20,20,20,.15)" stroke-width="2" stroke-dasharray="8 8"/>`;
+    s.add(0, 0, `<svg class="abs ov" style="left:0;top:0" width="1920" height="1080">${gl}<line x1="720" x2="1830" y1="880" y2="880" stroke="var(--ink)" stroke-width="5"/>` +
+      `<path class="dr k-line" pathLength="100" d="M 730 860 C 1000 840, 1250 700, 1450 520 S 1720 300, 1800 250" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round" style="animation-duration:2.8s;animation-timing-function:linear"/></svg>`, { cls: "fade k-ch" });
+    s.add(1180, 120, `<div class="h" style="font-size:52px;line-height:1.05">Reels time spent is at <mark class="hl k-hl">all&#8209;time highs</mark></div><div class="t" style="margin-top:10px"><b>+1%</b> Reels watch time from generative retrieval</div>`, { w: 560, cls: "rise k-lb" });
+    s.add(720, 905, `<div class="lab">Trend direction only, not plotted data</div>`, { cls: "fade k-ch" });
+    s.on(1200, ".k-ph"); s.cls(1600, ".k-ai", "in", 600);
+    s.on(3200, ".k-ch");
+    s.on(3600, ".k-line"); s.follow(3600, "M 730 860 C 1000 840, 1250 700, 1450 520 S 1720 300, 1800 250", 2800, { z: 1.35, x0: 700, x1: 1250 });
+    s.on(5200, ".k-lb"); s.on(6000, ".k-hl");
+    s.cam(6600, { x: 1100, y: 540, z: 1 }, 1500, "io");
+  }},
+{ ch: CH[2], dur: 10000, at: [3, 3], bg: "white", tr: "whip", cam0: { x: 520, y: 330, z: 1.35 }, src: "Kirk & Givi, 2025 (Journal of Business Research)",
+  build(s) {
+    s.add(250, 120, `<div class="lab red">Trust</div>`, { cls: "fade k-tl" });
+    s.add(0, 0, overlay(`<path class="dr k-line" pathLength="100" d="M 250 200 C 600 230, 900 330, 1200 470 S 1600 650, 1750 700" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" style="animation-duration:2.2s;animation-timing-function:linear"/>`));
+    s.add(200, 610, `<div class="h" style="font-size:54px;line-height:1.08">When people learn AI wrote an emotional ad, they trust it less. <mark class="hl k-hl">Word of mouth and loyalty fall.</mark></div><div class="cite" style="font-size:20px">Kirk &amp; Givi, 2025 · seven experiments</div>`, { w: 1150, cls: "rise k-lb" });
+    s.add(1380, 110, `<div class="sticky" style="font-size:32px">${tape(40, -3)}Caveat<small>The experiments tested marketing messages, not Facebook feeds.</small></div>`, { w: 420, cls: "slap k-st", r: 3 });
+    s.add(1520, 760, magnifier(300), { cls: "drop k-m", r: -10, d: 1.25 });
+    s.on(1200, ".k-tl"); s.on(1900, ".k-line");
+    s.follow(1900, "M 250 200 C 600 230, 900 330, 1200 470 S 1600 650, 1750 700", 2200, { z: 1.35, x0: 720, x1: 1250 });
+    s.cam(4100, { x: 960, y: 560, z: 1 }, 1400, "io");
+    s.on(4000, ".k-lb"); s.on(5000, ".k-hl"); s.on(6000, ".k-st"); s.on(6600, ".k-m");
+  }},
+{ ch: CH[2], dur: 10500, at: [4, 3], bg: "grid", tr: "whip", cam0: { x: 700, y: 450, z: 1.1 }, src: "Ofcom, 2025 (UK adults)",
+  build(s) {
+    const bar = (y, k, label, w, col, n) => s.add(120, y, `<div class="t" style="font-size:36px;font-weight:700">${label}</div>` +
+      `<div style="display:flex;align-items:center;gap:22px;margin-top:14px"><div style="width:820px;height:96px;background:rgba(20,20,20,.08)"><div class="hb" style="--w:${w}%;--c:${col}"></div></div><span class="mega" style="font-size:90px">${n}</span></div>`, { w: 1150, cls: `fade k-b${k}` });
+    bar(150, 1, "UK adults who want AI content labelled", 85, "var(--blue2)", "85%");
+    bar(380, 2, "UK adults who have actually seen a label", 34, "var(--blue)", "34%");
+    s.add(0, 0, overlay(`<path class="dr k-br" pathLength="100" d="M 399 600 L 399 628 L 817 628 L 817 600" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/>`), { cls: "fade k-br" });
+    s.add(430, 646, `<div class="h" style="font-size:68px;color:var(--red)">The label gap</div>`, { cls: "slam k-gl" });
+    s.add(1300, 170, `<div class="card" style="padding:22px">${tape(40, 3)}<div style="height:500px;background:${AIIMG};position:relative"><div style="position:absolute;inset:0;background-image:radial-gradient(rgba(20,20,20,.28) 1.5px,transparent 2px);background-size:9px 9px"></div></div></div>`, { w: 500, cls: "drop k-im", r: -2 });
+    s.add(1350, 240, `<b class="aitag" style="position:static;display:inline-block;font-size:34px;padding:12px 18px">AI-GENERATED</b>`, { cls: "pop k-tag", r: -6 });
+    s.add(120, 800, kin("Labels and watermarks are [[easily stripped.]]", "h"), { w: 1120, cls: "k-t", style: "font-size:64px" });
+    s.add(1310, 760, `<div class="cite" style="font-size:20px">Ofcom, 2025 · UK</div>`, { cls: "fade k-c" });
+    s.on(1200, ".k-b1"); s.on(2400, ".k-b2");
+    s.on(3600, ".k-br"); s.on(4000, ".k-gl");
+    s.cam(4300, { x: 1180, y: 520, z: 1.05 }, 1500, "io");
+    s.on(4600, ".k-im"); s.on(5000, ".k-tag"); s.cls(6400, ".k-tag", "peel");
+    s.cam(6600, { x: 960, y: 540, z: 1 }, 1400, "io");
+    s.on(7000, ".k-t"); s.on(7600, ".k-c");
+  }},
+{ ch: CH[2], dur: 8000, at: [6, 3], bg: "dark", tr: "whip", cam0: { x: 600, y: 520, z: 1.4 }, src: "Ofcom, 2025, 2026 (UK adults)",
+  build(s) {
+    s.add(170, 200, `<div class="mega k-n" style="font-size:420px;color:#f6f2e8">0%</div>`, { cls: "fade k-big" });
+    s.add(1020, 290, `<div class="t" style="font-size:54px;font-weight:700;line-height:1.12">of UK adults feel confident they can spot AI-generated content</div>`, { w: 780, cls: "rise k-l" });
+    s.add(1020, 610, `<span class="stamp" style="font-size:54px">Self-reported</span>`, { cls: "slam k-st", r: -5 });
+    let fig = `<svg width="1600" height="200" viewBox="0 0 1600 200">`;
+    for (let i = 0; i < 50; i++) fig += `<use href="#person" class="p44${i < 22 ? " y" : ""}" x="${(i % 25) * 64 + 4}" y="${Math.floor(i / 25) * 104}" width="54" height="84"/>`;
+    s.add(170, 790, fig + `</svg>`, { cls: "fade k-ps" });
+    s.add(170, 740, `<div class="lab">Each figure = 2% of UK adults</div>`, { cls: "fade k-ps" });
+    s.cls(2900, ".p44.y", "lit", 45);
+    s.cam(1200, { x: 960, y: 520, z: 1 }, 2400, "out");
+    s.on(1200, ".k-big"); s.count(1300, ".k-n", 44, { suf: "%", dur: 1500 }); s.on(2500, ".k-l"); s.on(2500, ".k-ps"); s.on(4600, ".k-st");
+  }},
+{ ch: CH[2], dur: 9000, at: [7, 3], bg: "white", tr: "whip", cam0: { x: 700, y: 470, z: 1.2 }, src: "RISJ, 2026 (Digital News Report, global)",
+  build(s) {
+    s.add(260, 110, `<div class="lab">Worldwide · Reuters Institute Digital News Report 2026</div>`, { cls: "fade k-tl" });
+    s.add(812, 250, newspapers(290), { cls: "drop k-np", r: 4 });
+    s.add(330, 170, donut(1, "var(--red)") + `<div class="mega k-p1" style="position:absolute;left:0;top:175px;width:460px;text-align:center;font-size:110px">0%</div>`, { w: 460, cls: "fade k-d1" });
+    s.add(1130, 170, donut(2, "var(--blue)") + `<div class="mega k-p2" style="position:absolute;left:0;top:175px;width:460px;text-align:center;font-size:110px">0%</div>`, { w: 460, cls: "fade k-d2" });
+    s.add(300, 670, `<div class="t center" style="font-size:36px">worried about what's real or fake online <b style="color:var(--red)">(+4 pts)</b></div>`, { w: 520, cls: "rise k-l1" });
+    s.add(1100, 670, `<div class="t center" style="font-size:36px">trust most news most of the time</div>`, { w: 520, cls: "rise k-l2" });
+    const ring = (k, v) => ((t) => { s.on(t, `.k-d${k}`); s.tween(t + 200, 1600, p => { const e = 1 - Math.pow(1 - p, 3); s.q(`.k-rv${k}`)[0].setAttribute("stroke-dasharray", `${(v * e).toFixed(2)} 100`); s.q(`.k-p${k}`)[0].textContent = Math.round(v * e) + "%"; }); s.on(t + 1400, `.k-l${k}`); });
+    s.on(1200, ".k-tl"); ring(1, 62)(1300);
+    s.on(2400, ".k-np");
+    s.cam(3600, { x: 1080, y: 520, z: 1.12 }, 1300, "io"); ring(2, 37)(3900);
+    s.add(0, 820, kin("Worry is up. [[Trust is low.]]", "h center"), { w: 1920, cls: "k-k", style: "font-size:84px" });
+    s.cam(5900, { x: 960, y: 560, z: 1 }, 1400, "io"); s.on(6400, ".k-k");
+  }},
+{ ch: CH[2], dur: 14000, at: [6, 4], bg: "paper", tr: "whip", cam0: { x: 960, y: 540, z: .9 }, src: "Meta Platforms, 2026a; Wernerfelt et al., 2025 (Marketing Science); Johnson et al., 2023 (Management Science)",
+  build(s) {
+    s.add(740, 380, megaphone(440), { cls: "pop k-mg", d: .85 });
+    const D = [[70, 70, -2, "Meta 10-K · Risk factors", `Apple's iOS changes <mark class="hl k-h0">limited ad targeting and measurement.</mark>`, "Source: Meta Platforms, 2026a"],
+      [1290, 90, 2, "Meta 10-K · European Union", `The option of less personalised ads is <mark class="hl k-h1">less effective for advertisers.</mark>`, "Source: Meta Platforms, 2026a"],
+      [90, 610, 1.5, "Meta 10-K · Risk factors", `<mark class="hl k-h2">Brand-safety concerns</mark> could lead marketers to cut spending.`, "Source: Meta Platforms, 2026a"],
+      [1270, 600, -1.5, "Marketing Science · 2025", `Losing offsite tracking data <mark class="hl k-h3">materially reduces ad effectiveness.</mark>`, "Source: Wernerfelt et al., 2025"]];
+    D.forEach((d, i) => s.add(d[0], d[1], doc({ sm: 1, org: d[3], pre: 1, post: 2, s: d[4], cite: d[5] }), { w: 560, cls: `drop k-d${i}`, r: d[2] }));
+    s.add(700, 230, `<span class="stamp" style="font-size:64px">Headwinds</span>`, { cls: "slam k-hw", r: -6 });
+    s.add(690, 770, `<div class="card" style="padding:22px 26px;border-left:10px solid var(--blue)">${tape(40, 2)}<div class="lab blue" style="font-size:18px">Also · after the GDPR</div>` +
+      `<div class="t" style="font-size:28px;margin-top:6px;line-height:1.25">Smaller ad-tech vendors lost ground and <mark class="hl k-h4">the biggest platforms gained.</mark></div><div class="cite" style="font-size:17px;margin-top:6px">Source: Johnson et al., 2023</div></div>`, { w: 540, cls: "drop k-gd", r: 1 });
+    s.on(1200, ".k-mg"); D.forEach((_, i) => s.on(1300 + i * 300, `.k-d${i}`));
+    const V = [[350, 260], [1570, 280], [370, 800], [1550, 790]];
+    V.forEach((v, i) => { s.cam(2200 + i * 1800, { x: v[0], y: v[1], z: 1.55 }, 1100, "io"); s.on(2900 + i * 1800, `.k-h${i}`); });
+    s.cam(9100, { x: 960, y: 540, z: .92 }, 1400, "io"); s.on(9600, ".k-gd"); s.on(10300, ".k-hw"); s.on(10600, ".k-h4");
+  }},
+{ ch: CH[2], dur: 8500, at: [4, 4], bg: "dark", tr: "whip", src: "Analysis based on Meta Platforms, 2026b (Q3 2026)",
+  build(s) {
+    s.add(160, 170, kin("So far, AI is making up for the [[lost data.]]", "h"), { w: 1600, cls: "k-k", style: "font-size:120px" });
+    s.add(160, 560, `<div class="mega" style="font-size:150px;color:var(--yel)">≈10m</div><div class="t" style="font-size:36px;margin-top:8px">advertisers used Meta's generative-AI ad tools</div>`, { w: 560, cls: "rise k-a" });
+    s.add(770, 560, `<div style="width:4px;height:300px;background:#4a4740"></div>`, { cls: "fade k-b" });
+    s.add(830, 560, `<div class="mega" style="font-size:150px;color:var(--yel)">≈+2%</div><div class="t" style="font-size:36px;margin-top:8px">feed ad conversions from AI retrieval (Q3 2026)</div>`, { w: 560, cls: "rise k-b" });
+    s.add(1470, 450, aichip(340), { cls: "drop k-ch", r: 6, d: 1.2 });
+    s.add(830, 905, `<div class="card" style="clip-path:${torn()};padding:20px 28px"><div class="lab red">Lost</div><div class="t" style="font-size:30px;margin-top:4px"><s>Tracking signals</s>, after iOS changes and EU consent rules</div></div>`, { w: 900, cls: "drop k-lo", r: -1.5 });
+    s.add(160, 940, `<span class="itag">Analysis</span>`, { cls: "fade k-i" });
+    s.cam(1200, { x: 990, y: 560, z: 1.05 }, 7200, "lin");
+    s.on(1200, ".k-k"); s.on(2600, ".k-a"); s.on(3100, ".k-ch"); s.on(3400, ".k-b"); s.on(4200, ".k-lo"); s.on(4800, ".k-i");
+  }},
+{ ch: CH[2], dur: 8500, at: [3, 4], bg: "paper", sheet: [-70, -360, 2060, 1820], tr: "whip", cam0: { x: 900, y: 80, z: 1.25 }, src: "Meta Platforms, 2026b (Q3 2026)",
+  build(s) {
+    [[1180, -260], [1420, -200], [1660, -140]].forEach((p, i) => s.add(p[0], p[1], server(250), { cls: "fade k-sv", d: .72 }));
+    s.add(560, -170, `<div class="rcpt"><div class="h center" style="font-size:40px">META PLATFORMS, INC.</div><div class="lab center" style="margin-top:10px">Capital expenditure · Q3 2026</div><div class="rc-d"></div>` +
+      `<div class="rc-r"><span>AI data centres</span><span>✓</span></div><div class="rc-r"><span>Servers &amp; network</span><span>✓</span></div>` +
+      `<div class="rc-l"></div><div class="rc-l" style="width:70%"></div><div class="rc-l" style="width:85%"></div><div class="rc-l" style="width:60%"></div><div class="rc-l"></div><div class="rc-l" style="width:75%"></div>` +
+      `<div class="rc-d"></div><div class="lab">Total this quarter</div><div class="mega k-n" style="font-size:110px;margin-top:10px;color:var(--red)">US$0bn</div><div class="rc-d"></div>` +
+      `<div class="lab">Free cash flow</div><div style="margin-top:16px"><span class="stamp" style="font-size:48px">Negative</span></div>` +
+      `<div class="rc-d"></div><div style="height:80px;background:repeating-linear-gradient(90deg,#151515 0 3px,transparent 3px 7px,#151515 7px 12px,transparent 12px 15px)"></div><div class="cite center">Meta Platforms, 2026b</div></div>`, { w: 620, cls: "print k-rc" });
+    s.on(1200, ".k-sv"); s.on(1200, ".k-rc");
+    s.cam(1200, { x: 900, y: 770, z: 1.25 }, 3800, "io");
+    s.count(3400, ".k-n", 34.9, { dec: 1, pre: "US$", suf: "bn", dur: 1500 });
+    s.cam(5600, { x: 1170, y: 465, z: .78 }, 1800, "io");
+  }},
+{ ch: CH[2], dur: 11000, at: [2, 4], bg: "dark", tr: "cut", cam0: { x: 700, y: 540, z: 1.3 }, src: "Meta Platforms, 2026b, 2026c; Online Safety and Media Regulation Act 2022",
+  build(s) {
+    s.add(130, 200, courthouse(760), { cls: "fade k-ch" });
+    s.add(560, 590, gavel(400), { cls: "k-gv" });
+    s.add(1000, 170, `<div class="lab yel" style="font-size:24px">Teen mental-health settlement · August 2026</div><div class="mega k-n" style="font-size:150px;color:#f6f2e8;margin-top:14px">US$0bn</div>` +
+      `<div class="t" style="font-size:40px;margin-top:10px;line-height:1.2">payments of up to this much, agreed with <b>52 US state attorneys general</b></div>`, { w: 860, cls: "rise k-l" });
+    s.add(1000, 500, `<div class="t" style="font-size:32px;color:#d8d1c2">Meta's Q3 2026 results include a <b style="color:var(--yel)">US$9.89bn</b> charge for it.</div>`, { w: 860, cls: "rise k-l2" });
+    s.add(1010, 640, `<div class="sticky" style="font-size:32px">${tape(40, 2)}Ireland<small>Coimisiún na Meán now sets online-safety codes (Online Safety and Media Regulation Act 2022).</small></div>`, { w: 720, cls: "slap k-st", r: -2 });
+    s.on(100, ".k-ch"); s.cam(300, { x: 960, y: 540, z: 1 }, 2200, "out");
+    s.on(1700, ".k-gv"); s.cam(2150, { x: 960, y: 556, z: 1.012 }, 70, "lin"); s.cam(2220, { x: 960, y: 540, z: 1 }, 260, "out");
+    s.on(2500, ".k-l"); s.count(2600, ".k-n", 18.59, { dec: 2, pre: "US$", suf: "bn", dur: 1400 });
+    s.on(4500, ".k-l2"); s.on(5900, ".k-st");
+  }},
+
+/* ---------------- CH.3 THE CHALLENGE ---------------- */
+chapterShot(3, [0, 4], "The challenge", "Revenue is still growing. The audience is not renewing."),
+{ ch: CH[3], dur: 15000, at: [1, 4], bg: "grid", sheet: [-560, -60, 3520, 1200], tr: "whip", cam0: { x: 260, y: 470, z: 1.05 }, src: "Meta Platforms, 2026a, 2026b, 2026c; Kirk & Givi, 2025; RISJ, 2026",
+  build(s) {
+    s.add(-420, 120, kin("The chain holds at both ends. [[It breaks in the middle.]]", "h"), { w: 1500, cls: "k-k", style: "font-size:78px" });
+    const Bx = ["More AI recommendation", "More AI content", "Authenticity concerns", "Declining trust", "Advertiser brand-safety worry", "Moderation &amp; compliance spend"];
+    const L = [["●●○ Partly supported", 0], ["●●● Supported", 0], ["●○○ Weak", 1], ["○○○ No verified evidence", 2], ["●●● Supported (other cause)", 0]];
+    Bx.forEach((b, i) => s.add(-420 + i * 560, 400, `<div class="card" style="height:230px;border:4px solid var(--ink);padding:22px 26px"><div class="lab red">Step 0${i + 1}</div><div class="h" style="font-size:44px;margin-top:12px;line-height:1.02">${b}</div></div>`, { w: 440, cls: `rise k-b${i}`, r: [-1, 1, -.5, 1, -1, .5][i] }));
+    let ar = "";
+    L.forEach((l, i) => { const x1 = -420 + i * 560 + 455, x2 = x1 + 90, y = 515;
+      ar += l[1] === 2 ? `<g class="fade k-a${i}"><path d="M ${x1} ${y} H ${x1 + 24} M ${x2 - 24} ${y} H ${x2}" stroke="var(--red)" stroke-width="7" stroke-dasharray="7 5"/><path d="M ${x1 + 32} ${y - 22} L ${x2 - 32} ${y + 22} M ${x2 - 32} ${y - 22} L ${x1 + 32} ${y + 22}" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/></g>`
+        : arrowPath(x1, y, x2, y, 0, `k-a${i}`, l[1] ? "var(--ink2)" : "var(--ink)", 7);
+      s.add(x1 - 180, 680, `<div class="lab center" style="font-size:23px;color:${l[1] === 2 ? "var(--red)" : "var(--ink)"};border-top:3px solid currentColor;padding-top:10px">${l[0]}</div>`, { w: 450, cls: `fade k-t${i}` }); });
+    s.add(0, 0, overlay(ar));
+    s.add(1350, 280, `<span class="stamp" style="font-size:48px">No verified evidence</span>`, { cls: "slam k-st", r: -4 });
+    s.add(1330, 780, `<div class="card" style="border-left:12px solid var(--teal)">${tape(40, 2)}<div class="lab teal">Counter-evidence · Meta Q3 2026</div><div class="t" style="margin-top:10px">Ad revenue grew <mark class="hl k-hl">26% year on year.</mark> No verified sign of advertisers leaving.</div></div>`, { w: 700, cls: "drop k-ce", r: 1 });
+    s.add(2420, 90, `<div class="sticky" style="font-size:30px;padding:22px 24px">Other cause<small style="font-size:23px">US$9.89bn Q3 charge for the youth settlement, plus regulation</small></div>`, { w: 380, cls: "slap k-oc", r: -3 });
+    s.add(0, 0, overlay(arrowPath(2600, 320, 2600, 392, 0, "k-oa", "var(--ink)", 6)));
+    s.on(1200, ".k-k");
+    Bx.forEach((_, i) => s.on(1400 + i * 900, `.k-b${i}`));
+    L.forEach((_, i) => { s.on(1900 + i * 900, `.k-a${i}`); s.on(2100 + i * 900, `.k-t${i}`); });
+    s.cam(1500, { x: 2150, y: 500, z: 1.05 }, 6000, "io");
+    s.on(4500, ".k-st"); s.on(5500, ".k-ce"); s.on(6200, ".k-hl");
+    s.on(7000, ".k-oc"); s.on(7400, ".k-oa");
+    s.cam(8200, { x: 1190, y: 520, z: .57 }, 1700, "io");
+    s.cls(10800, ".k-k, .k-b0, .k-b1, .k-b2, .k-a0, .k-a1, .k-a2, .k-t0, .k-t1, .k-t2", "out"); s.cam(11000, { x: 2040, y: 525, z: 1.13 }, 1700, "io");
+  }},
+{ ch: CH[3], dur: 9000, at: [2, 6], bg: "white", tr: "whip", src: "Rietveld & Schilling, 2021; Pew Research Center, 2025; Meta Platforms, 2026b",
+  build(s) {
+    s.add(160, 150, kin("Older users pay the bills today. [[Younger users build tomorrow's network.]]", "h"), { w: 1600, cls: "k-k", style: "font-size:72px" });
+    s.add(510, 330, scaleSvg(900), { cls: "fade k-sc" });
+    s.add(110, 820, `<div class="t" style="font-size:30px;font-weight:700">Now: older users keep ad revenue rising <span style="color:var(--teal)">▲</span></div>`, { w: 620, cls: "rise k-l" });
+    s.add(1260, 820, `<div class="t" style="font-size:30px;font-weight:700">Later: fewer young users weaken the network <span style="color:var(--red)">▼</span></div>`, { w: 600, cls: "rise k-r" });
+    s.on(1200, ".k-k"); s.on(2000, ".k-sc"); s.cls(3000, ".k-sc", "tilt");
+    s.cam(1200, { x: 960, y: 570, z: 1.05 }, 7600, "lin");
+    s.on(3800, ".k-l"); s.on(5000, ".k-r");
+  }},
+{ ch: CH[3], dur: 13000, at: [0, 5], bg: "white", tr: "whip", cam0: { x: 960, y: 540, z: 1.05 }, src: "Analysis based on Pew Research Center, 2025; Rietveld & Schilling, 2021; Meta Platforms, 2026b",
+  build(s) {
+    s.add(140, 90, kin("Threat or [[opportunity?]]", "h"), { w: 1300, cls: "k-k", style: "font-size:110px" });
+    s.add(1560, 130, `<span class="itag">Analysis</span>`, { cls: "fade k-it" });
+    const C = [[140, "var(--red)", "Threat", "A network that stops renewing", "Without new young users, the network renews more slowly, even while revenue grows.", "Pew Research Center, 2025 · Rietveld &amp; Schilling, 2021", -1],
+      [1000, "var(--teal)", "Opportunity", "Cheaper ads and a reason to stay", "AI lowers ad costs and lifts conversions. Utility features give people a reason to stay beyond attention.", "Meta Platforms, 2026b", 1]];
+    C.forEach((c, i) => s.add(c[0], 290, `<div class="card" style="border-top:14px solid ${c[1]};padding:30px 36px 34px">${tape(42, c[6] * 3)}<div class="lab" style="color:${c[1]};font-size:26px">${c[2]}</div>` +
+      `<div class="h" style="font-size:50px;margin-top:12px;line-height:1.02">${c[3]}</div><div class="t" style="font-size:30px;margin-top:16px;line-height:1.3">${c[4]}</div><div class="cite">Rests on: ${c[5]}</div></div>`, { w: 780, cls: `drop k-c${i}`, r: c[6] }));
+    s.add(140, 830, kin("Which one wins depends on [[trust in the feed]] and on [[young users.]]", "h"), { w: 1640, cls: "k-b", style: "font-size:58px" });
+    s.on(1200, ".k-k"); s.on(1800, ".k-it");
+    s.on(2200, ".k-c0"); s.cam(2000, { x: 560, y: 520, z: 1.25 }, 1400, "io");
+    s.on(4600, ".k-c1"); s.cam(4400, { x: 1400, y: 520, z: 1.25 }, 1400, "io");
+    s.cam(7700, { x: 960, y: 560, z: 1 }, 1500, "io"); s.on(8200, ".k-b");
+  }},
+
+/* ---------------- CH.4 WHAT WE ENVISAGE: 2031 ---------------- */
+chapterShot(4, [1, 5], "What we envisage: 2031", "Three possible futures, and what each one would look like."),
+{ ch: CH[4], dur: 14000, at: [2, 5], bg: "paper", sheet: [-420, -60, 3220, 1200], tr: "whip", cam0: { x: 280, y: 470, z: 1.15 }, src: "Projection · extends Pew Research Center, 2025; Meta Platforms, 2026a, 2026b, 2026c; Johnson et al., 2023; RISJ, 2026",
+  build(s) {
+    const T = [["Demographics", "Users skew older (30–49 → 35–54); teen use stays low", "Stable adult revenue; weaker renewal", "TikTok / YouTube", "Groups, Marketplace, AI"],
+      ["AI-generated content", "Many ads &amp; some posts AI-assisted; labels imperfect", "Lower costs; authenticity penalty", "Cheaper AI models", "Labelling rules"],
+      ["AI personalisation", "Feed mostly recommended; AI assistants mainstream", "Ad &amp; engagement lift; more TikTok-like", "Compute (US$34.9bn Q3 2026 capex)", "Youth / algorithm scrutiny"],
+      ["Privacy &amp; regulation", "Stricter EU/Irish rules on consent, age &amp; AI", "Higher compliance; big platforms gain", "DMA/DSA, OSMR Act, youth settlement", "Appeals"]];
+    s.add(60, 40, `<div class="lab blue">Where the trends point · 2026 → 2031</div>`, { cls: "wipe k-tl" });
+    s.add(-300, 720, `<div style="width:2800px;height:10px;background:var(--ink)"></div>`, { cls: "wipe k-ln" });
+    [2026, 2027, 2028, 2029, 2030, 2031].forEach((y, i) => s.add(-200 + i * 520, 742, `<div class="h" style="font-size:56px">${y}</div>`, { cls: "fade k-y" }));
+    T.forEach((t, i) => { const x = i * 640;
+      s.add(x, 110, `<div class="card" style="border:4px dashed var(--ink);height:520px;background:rgba(252,251,247,.88)"><div class="lab blue">${t[0]}</div><div class="h" style="font-size:44px;margin-top:14px;line-height:1.04">${t[1]}</div>` +
+        `<div class="t" style="font-size:28px;margin-top:16px;color:var(--ink2)">Impact: ${t[2]}</div><div style="position:absolute;left:34px;bottom:24px"><span class="ptag">Projection</span></div></div>`, { w: 520, cls: `drop k-c${i}`, r: [-1, 1, -1.5, 1][i] });
+      s.add(x + 256, 630, `<div style="width:6px;height:92px;background:var(--ink)"></div>`, { cls: `fade k-c${i}` });
+      s.add(x, 830, `<div class="t" style="font-size:28px;line-height:1.45"><b style="color:var(--teal)">▲ Speeds up:</b> ${t[3]}<br><b style="color:var(--red)">▼ Slows:</b> ${t[4]}</div>`, { w: 560, cls: `fade k-d${i}` }); });
+    s.on(1200, ".k-tl"); s.on(1300, ".k-ln"); s.on(1600, ".k-y");
+    [1400, 3700, 6000, 8300].forEach((t, i) => { s.on(t, `.k-c${i}`); s.on(t + 900, `.k-d${i}`); });
+    s.cam(1200, { x: 2160, y: 470, z: 1.15 }, 8800, "lin");
+    s.cam(10200, { x: 1100, y: 470, z: .66 }, 1700, "io");
+  }},
+{ ch: CH[4], dur: 14000, at: [3, 5], bg: "white", sheet: [-70, -60, 2060, 1330], tr: "whip", cam0: { x: 960, y: 530, z: 1.7 }, src: "Projection · scenario method: Wright et al., 2013; axes extend RISJ, 2026; Ofcom, 2025; Pew Research Center, 2025",
+  build(s) {
+    const X0 = 560, Y0 = 150, W = 800, Hh = 760;
+    quad2x2(s, X0, Y0, W, Hh, "scenes");
+    s.add(70, 200, `<div class="lab">Method</div><div class="t" style="margin-top:12px;font-size:28px">Intuitive-logics scenarios: plausible futures built on two key uncertainties. <b>These are not forecasts.</b></div><div class="cite">Wright et al., 2013</div>`, { w: 380, cls: "fade k-m" });
+    s.add(70, 600, `<span class="ptag">Projection</span>`, { cls: "fade k-pt" });
+    const F = [["tr", X0 + W / 2, Y0, "Future 1"], ["br", X0 + W / 2, Y0 + Hh / 2, "Future 2"], ["bl", X0, Y0 + Hh / 2, "Future 3"]];
+    F.forEach((f, i) => s.add(f[1] + 26, f[2] + Hh / 2 - 84, `<div class="chip">${f[3]}</div>`, { cls: `slap k-f${i}`, r: -3 }));
+    s.on(1200, ".k-ax"); s.cam(1200, { x: 960, y: 540, z: .96 }, 1800, "io"); s.on(1800, ".k-al"); s.on(2200, ".k-m"); s.on(2400, ".k-pt");
+    s.on(2800, ".k-q-tr"); s.on(4100, ".k-q-br"); s.on(5400, ".k-q-bl"); s.on(6700, ".k-q-tl");
+    F.forEach((f, i) => { const t = 8600 + i * 1600;
+      s.cam(t, { x: f[1] + W / 4, y: f[2] + Hh / 4, z: 1.55 }, 1100, "io"); s.on(t + 600, `.k-f${i}`); });
+  }},
+{ ch: CH[4], dur: 25000, at: [5, 5], bg: "paper", tr: "whip", cam0: { x: 960, y: 540, z: 1 }, src: "Projection · fictional personas · extends Pew Research Center, 2025; RISJ, 2026; Meta Platforms, 2026b",
+  build(s) {
+    s.add(120, 40, kin("Scroll with us: [[2031]]", "h"), { w: 860, cls: "k-tt", style: "font-size:76px;white-space:nowrap" });
+    s.add(1000, 64, `<span class="ptag">Projection · fictional personas</span>`, { cls: "fade k-pt" });
+    s.add(120, 150, persona("Máire, 52, Limerick"), { cls: "rise k-pm", r: -1 });
+    s.add(120, 250, phone(MAIRE + MAIRE, true), { w: 380, h: 790, cls: "rise k-ph1" });
+    [[`Facebook use peaks at <b>80%</b> among US adults aged 30–49.`, "Pew Research Center, 2025"],
+      [`Facebook's news growth came from the <b>45+</b>, not from 18–24s.`, "RISJ, 2026"],
+      [`<b>≈10m</b> advertisers use AI ad tools, and <b>10m+</b> people in the US &amp; Canada have set up Muse, Meta's AI assistant.`, "Meta Platforms, 2026b · figures from 2026"]]
+      .forEach((n, i) => s.add(540, 250 + i * 250, today(n[0], n[1]), { w: 400, cls: `drop k-n${i}`, r: [-1, 1, -.5][i] }));
+    s.add(1000, 150, persona("Cian, 17, Dublin"), { cls: "rise k-pc", r: 1 });
+    s.add(1000, 250, homescreen(), { w: 380, h: 790, cls: "rise k-ph2" });
+    s.add(1440, 270, `<div class="sticky" style="font-size:36px">${tape(38, -3)}Uses it only to sell a bike on Marketplace.</div>`, { w: 400, cls: "slap k-sk", r: 3 });
+    s.add(1440, 560, today(`<b>31%</b> of US teens use Facebook; just <b>3%</b> almost constantly.`, "Pew Research Center, 2025", "var(--red)"), { w: 400, cls: "drop k-cn", r: -1 });
+    s.add(1440, 830, kin("Same app. [[Two very different 2031s.]]", "h"), { w: 420, cls: "k-end", style: "font-size:44px" });
+    s.on(1200, ".k-tt"); s.on(1700, ".k-pt"); s.on(2000, ".k-pm"); s.on(2000, ".k-ph1");
+    s.cam(2400, { x: 520, y: 600, z: 1.3 }, 1500, "io");
+    s.on(3800, ".k-n0"); s.on(5600, ".k-n1"); s.on(7400, ".k-n2");
+    s.cam(12600, { x: 1420, y: 600, z: 1.3 }, 1600, "io");
+    s.on(13000, ".k-pc"); s.on(13000, ".k-ph2"); s.on(15000, ".k-fbmk"); s.on(15600, ".k-sk"); s.on(17400, ".k-cn");
+    s.cam(20000, { x: 960, y: 540, z: 1 }, 1600, "io"); s.on(21400, ".k-end");
+  }},
+{ ch: CH[4], dur: 20000, at: [6, 5], bg: "paper", tr: "whip", cam0: { x: 960, y: 540, z: 1 }, src: "Projection · extends Ofcom, 2025; Kirk & Givi, 2025; Pew Research Center, 2025; Meta Platforms, 2026b, 2026c",
+  build(s) {
+    const C = "var(--teal)";
+    s.add(120, 46, fhead(1, "Optimistic", "The trusted utility", C), { cls: "rise k-hd" });
+    s.add(900, 96, `<span class="ptag">Projection</span>`, { cls: "fade k-pt" });
+    s.add(120, 172, `<div class="lab" style="font-size:18px">The feed · every post labelled</div>`, { cls: "fade k-fl" });
+    s.add(120, 210, phone(post2031("group", "hu") + post2031("market", "hu") + post2031("plain", "ed") + post2031("video", "ge"), false), { w: 370, h: 810, cls: "rise k-ph" });
+    s.add(560, 172, `<div class="lab teal" style="font-size:20px">Who uses it</div>`, { cls: "fade k-wl" });
+    let old = `<svg width="600" height="250" viewBox="0 0 600 250">`, yng = old;
+    for (let i = 0; i < 12; i++) { const u = `<use href="#person" x="${(i % 6) * 100 + 10}" y="${Math.floor(i / 6) * 125}" width="80" height="110"`;
+      if ([2, 5, 7, 10].includes(i)) yng += `${u} fill="#1f8a78"/>`; else old += `${u} fill="#9c9686"/>`; }
+    s.add(560, 215, old + `</svg>`, { cls: "fade k-old" });
+    s.add(560, 215, yng + `</svg>`, { cls: "fade k-yng" });
+    s.add(560, 478, `<div class="t" style="font-size:28px;font-weight:700"><span style="color:var(--teal)">●</span> Younger users returning for practical tasks</div>`, { w: 620, cls: "rise k-yl" });
+    s.add(560, 572, `<div class="lab teal" style="font-size:20px">How the money works</div>`, { cls: "fade k-ml" });
+    s.add(560, 615, `<div class="card" style="padding:18px 22px;border-top:8px solid var(--blue)"><div class="h" style="font-size:40px">Ads</div><div class="t" style="font-size:21px;margin-top:4px">AI-built and labelled</div></div>`, { w: 280, cls: "drop k-ma", r: -1 });
+    s.add(880, 615, `<div class="card" style="padding:18px 22px;border-top:8px solid var(--amber)"><div class="h" style="font-size:40px">Commerce</div><div class="t" style="font-size:21px;margin-top:4px">Marketplace sales &amp; shops</div></div>`, { w: 300, cls: "drop k-mc", r: 1 });
+    s.add(0, 0, overlay(arrowPath(700, 748, 790, 822, 0, "k-mr0", "var(--ink)", 6)), { cls: "fade k-mr0" });
+    s.add(0, 0, overlay(arrowPath(1030, 748, 950, 822, 0, "k-mr1", "var(--ink)", 6)), { cls: "fade k-mr1" });
+    s.add(600, 830, `<div class="card" style="padding:18px 24px;border:4px solid var(--teal)"><div class="lab teal" style="font-size:18px">Revenue</div><div class="h" style="font-size:32px;margin-top:6px;line-height:1.08">Ads + commerce, with a premium for trusted placements</div></div>`, { w: 540, cls: "rise k-mv" });
+    s.add(1260, 172, `<div class="lab teal" style="font-size:20px">What would trigger it</div>`, { cls: "fade k-tl" });
+    ["Provenance labels on every post", "Under-25s adopt utility features", "A regulatory settlement resets youth safety"]
+      .forEach((t, i) => s.add(1260, 218 + i * 112, `<div class="card" style="padding:16px 22px;border-left:10px solid var(--teal)"><div class="t" style="font-size:28px;font-weight:700">${t}</div></div>`, { w: 580, cls: `drop k-tg${i}`, r: [-1, .8, -.6][i] }));
+    s.add(1260, 590, plaus(2, C, "Medium–Low", "No verified evidence yet of young people returning.", "Pew Research Center, 2025 · RISJ, 2026"), { w: 580, cls: "slap k-pl", r: 1 });
+    s.on(1200, ".k-hd"); s.on(1600, ".k-pt"); s.on(1800, ".k-fl"); s.on(1800, ".k-ph");
+    s.cam(2000, { x: 560, y: 560, z: 1.2 }, 1400, "io");
+    s.cls(2800, ".k-pv", "in", 450);
+    s.on(4800, ".k-wl"); s.on(5000, ".k-old"); s.on(6200, ".k-yng"); s.on(6700, ".k-yl");
+    s.on(7800, ".k-ml"); s.on(8000, ".k-ma"); s.on(8300, ".k-mc"); s.on(8800, ".k-mr0"); s.on(9000, ".k-mr1"); s.on(9400, ".k-mv");
+    s.cam(10600, { x: 1400, y: 540, z: 1.2 }, 1500, "io");
+    s.on(11200, ".k-tl"); [11500, 12100, 12700].forEach((t, i) => s.on(t, `.k-tg${i}`));
+    s.on(14000, ".k-pl");
+    s.cam(15800, { x: 960, y: 540, z: 1 }, 1600, "io");
+  }},
+{ ch: CH[4], dur: 22000, at: [7, 5], bg: "grid", tr: "whip", cam0: { x: 700, y: 500, z: 1.15 }, src: "Projection · extends Meta Platforms, 2026a, 2026b; Pew Research Center, 2025; Gottfried & Park, 2025; RISJ, 2026",
+  build(s) {
+    const C = "var(--amber)";
+    s.add(120, 46, fhead(2, "Middle-ground", "Profitable but ageing", C), { cls: "rise k-hd" });
+    s.add(1000, 96, `<span class="ptag">Projection</span>`, { cls: "fade k-pt" });
+    s.add(170, 172, `<div class="lab" style="font-size:18px">Trend direction only, not plotted data</div>`, { cls: "fade k-gr" });
+    let gl = ""; [280, 400, 520, 640].forEach(y => gl += `<line x1="160" x2="1120" y1="${y}" y2="${y}" stroke="rgba(20,20,20,.16)" stroke-width="2" stroke-dasharray="8 8"/>`);
+    s.add(0, 0, overlay(gl + `<line x1="160" x2="1130" y1="700" y2="700" stroke="var(--ink)" stroke-width="5"/><line x1="160" x2="160" y1="220" y2="700" stroke="var(--ink)" stroke-width="5"/>`), { cls: "fade k-gr" });
+    s.add(126, 714, `<div class="h" style="font-size:32px">2026</div>`, { cls: "fade k-gr" }); s.add(1050, 714, `<div class="h" style="font-size:32px">2031</div>`, { cls: "fade k-gr" });
+    s.add(0, 0, overlay(`<path class="dr k-l1" pathLength="100" d="M 170 560 C 500 540, 800 400, 1100 240" fill="none" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" style="animation-duration:2.4s"/>`), { cls: "fade k-l1" });
+    s.add(0, 0, overlay(`<path class="dr k-l2" pathLength="100" d="M 170 650 C 500 630, 800 590, 1100 490" fill="none" stroke="var(--amber)" stroke-width="11" stroke-linecap="round" style="animation-duration:2.4s"/>`), { cls: "fade k-l2" });
+    s.add(190, 226, `<div class="lab blue" style="font-size:22px">▲ Revenue</div><div class="t" style="font-size:24px;margin-top:4px;line-height:1.25">Today: US$63.1bn a quarter, +26% year on year (Q3 2026)</div>`, { w: 470, cls: "rise k-r1" });
+    s.add(860, 380, `<div class="lab" style="font-size:20px;color:var(--amber);white-space:nowrap">▲ Typical user age</div><div class="t" style="font-size:24px;margin-top:4px">Direction only</div>`, { w: 280, cls: "rise k-r2" });
+    s.add(250, 766, `<div class="h" style="font-size:34px">Today's 30–49 core → 35–54 <span class="itag" style="vertical-align:middle;margin-left:10px">Analysis</span></div>`, { cls: "rise k-an" });
+    s.add(1240, 172, `<div class="lab" style="font-size:20px;color:var(--amber)">Where the next generation goes</div>`, { cls: "fade k-pl0" });
+    s.add(1250, 220, crowd(6, 1, 300, "#1f8a78"), { cls: "fade k-yc" });
+    [["Instagram", "var(--red)", "camera", 1240], ["WhatsApp", "var(--teal)", "bubble", 1450], ["Facebook", "var(--blue)", "person", 1680]]
+      .forEach((a, i) => s.add(a[3], 470, `<div style="transform:scale(.55);transform-origin:0 0;width:230px">${app(a[0], a[1], a[2])}</div>`, { w: 130, cls: `rise k-ap k-ap${i}` }));
+    s.add(0, 0, overlay(arrowPath(1330, 300, 1303, 455, 18, "k-ar0", "var(--teal)", 7)), { cls: "fade k-ar0" });
+    s.add(0, 0, overlay(arrowPath(1430, 300, 1513, 455, -18, "k-ar1", "var(--teal)", 7)), { cls: "fade k-ar1" });
+    s.add(0, 0, overlay(`<g class="fade k-ar2"><path d="M 1530 290 Q 1660 320 1742 452" fill="none" stroke="var(--ink2)" stroke-width="5" stroke-dasharray="10 9"/><path d="M 1650 330 l 30 30 M 1680 330 l -30 30" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/></g>`));
+    s.add(1240, 660, `<div class="h" style="font-size:40px">Meta keeps them. <span style="color:var(--red)">Facebook doesn't.</span></div>`, { w: 620, cls: "rise k-mk" });
+    s.add(120, 830, `<div class="card" style="padding:26px 32px;border-left:12px solid var(--amber)">${tape(40, -2)}<div class="h" style="font-size:42px;line-height:1.08">Facebook in 2031: the noticeboard and marketplace of the middle-aged</div></div>`, { w: 1020, cls: "slap k-nb", r: -1 });
+    s.add(1240, 760, plaus(4, C, "High", "The only future that fits both today's revenue and age data.", "Meta Platforms, 2026a, 2026b · Pew Research Center, 2025"), { w: 620, cls: "slap k-pg", r: 1 });
+    s.on(1200, ".k-hd"); s.on(1600, ".k-pt"); s.on(1700, ".k-gr");
+    s.on(2400, ".k-l1"); s.on(3600, ".k-r1");
+    s.on(5600, ".k-l2"); s.on(7000, ".k-r2"); s.on(8000, ".k-an");
+    s.cam(9800, { x: 1500, y: 500, z: 1.2 }, 1500, "io");
+    s.on(10400, ".k-pl0"); s.on(10800, ".k-yc"); s.cls(11300, ".k-ap", "in", 250);
+    s.on(12300, ".k-ar0"); s.on(12700, ".k-ar1"); s.on(13200, ".k-ar2"); s.cls(13400, ".k-ap2", "dimq"); s.on(13800, ".k-mk");
+    s.cam(15400, { x: 960, y: 540, z: 1 }, 1500, "io");
+    s.on(15800, ".k-nb"); s.on(17400, ".k-pg");
+  }},
+{ ch: CH[4], dur: 20000, at: [7, 6], bg: "dark", tr: "whip", cam0: { x: 960, y: 540, z: 1 }, src: "Projection · extends Ofcom, 2025, 2026; Meta Platforms, 2026a, 2026b; Online Safety and Media Regulation Act 2022; Johnson et al., 2023",
+  build(s) {
+    const C = "var(--red)";
+    s.add(120, 46, fhead(3, "Pessimistic", "The synthetic feed", C), { cls: "rise k-hd" });
+    s.add(940, 96, `<span class="ptag">Projection</span>`, { cls: "fade k-pt" });
+    s.add(120, 210, phone(post(0, false, true) + post(1, false, true) + post(2, false, true), false), { w: 370, h: 810, cls: "rise k-ph" });
+    [[330, 330, -8], [70, 640, 6], [300, 880, -5]].forEach((p, i) => s.add(p[0], p[1], `<b class="aitag" style="position:static;font-size:24px;padding:9px 13px">AI-GENERATED</b>`, { cls: `slap k-sl${i}`, r: p[2] }));
+    s.add(580, 172, `<div class="lab red" style="font-size:20px">Brands react</div>`, { cls: "fade k-bl" });
+    s.add(600, 215, `<div class="card" style="padding:14px;background:#e9e5dc">${post2031("ad")}</div>`, { w: 420, cls: "drop k-ad", r: -1.5 });
+    s.add(575, 400, `<span class="stamp" style="font-size:32px;background:rgba(252,251,247,.94)">Ads paused: brand safety</span>`, { cls: "slam k-ap", r: -8 });
+    s.add(600, 640, `<div class="t" style="font-size:24px;color:#d8d1c2">Brand safety is already a listed risk today.</div><div class="cite" style="font-size:17px;margin-top:6px">Meta Platforms, 2026a</div>`, { w: 560, cls: "rise k-bn" });
+    s.add(580, 740, `<div class="lab red" style="font-size:20px">How the money works</div>`, { cls: "fade k-ml" });
+    s.add(0, 0, overlay(arrowPath(600, 1010, 900, 1010, -260, "k-pa", "var(--red)", 10)), { cls: "fade k-pa" });
+    s.add(930, 800, `<div class="h" style="font-size:36px;color:#f3eee3">Price per ad</div><div class="h" style="font-size:36px;color:var(--red);margin-top:4px">▼ turns down</div><div class="lab" style="font-size:18px;margin-top:10px">Signpost, not a forecast</div>`, { w: 280, cls: "rise k-pp" });
+    s.add(1260, 172, `<div class="lab red" style="font-size:20px">Regulators react</div>`, { cls: "fade k-rl" });
+    s.add(1290, 215, courthouse(380), { cls: "fade k-ct" });
+    s.add(1560, 405, gavel(200), { cls: "fade k-gv" });
+    s.add(1260, 590, `<div class="h" style="font-size:36px;color:#f3eee3">Recommender limits (EU/Ireland)</div><div class="t" style="font-size:24px;margin-top:6px;color:#d8d1c2">Rules could restrict AI-recommended feeds.</div>`, { w: 590, cls: "rise k-rr" });
+    s.add(1260, 745, plaus(2, C, "Low–Medium", "Needs advertisers to leave. No verified evidence yet.", "Meta Platforms, 2026b (ad revenue still growing)"), { w: 590, cls: "slap k-pl", r: 1 });
+    s.on(1200, ".k-hd"); s.on(1600, ".k-pt"); s.on(1700, ".k-ph");
+    s.cam(1800, { x: 560, y: 560, z: 1.2 }, 1400, "io");
+    s.cls(2600, ".k-ai", "in", 600);
+    [4100, 4400, 4700].forEach((t, i) => s.on(t, `.k-sl${i}`));
+    s.on(5800, ".k-bl"); s.on(6000, ".k-ad"); s.on(6900, ".k-ap"); s.on(7600, ".k-bn");
+    s.cam(9200, { x: 1500, y: 480, z: 1.2 }, 1500, "io");
+    s.on(9800, ".k-rl"); s.on(10000, ".k-ct"); s.on(10600, ".k-gv"); s.on(11300, ".k-rr");
+    s.cam(12600, { x: 900, y: 860, z: 1.3 }, 1300, "io");
+    s.on(13000, ".k-ml"); s.on(13300, ".k-pa"); s.on(14000, ".k-pp");
+    s.cam(15600, { x: 960, y: 540, z: 1 }, 1500, "io"); s.on(16000, ".k-pl");
+  }},
+{ ch: CH[4], dur: 23000, at: [6, 6], bg: "paper", tr: "whip", cam0: { x: 800, y: 480, z: 1.2 }, src: "Projection · extends Ofcom, 2026; Pew Research Center, 2025; Meta Platforms, 2026a, 2026b; Kirk & Givi, 2025; Wernerfelt et al., 2025",
+  build(s) {
+    s.add(90, 50, kin("2031 for each [[stakeholder]]", "h"), { w: 1300, cls: "k-k", style: "font-size:76px;white-space:nowrap" });
+    s.add(1450, 76, `<span class="ptag">Projection</span>`, { cls: "fade k-pt" });
+    const R = [["Users", "Older users get useful AI help but face more content they can't verify. Young users are mostly elsewhere.", "Mixed · young exposed", "var(--amber)", "Ofcom, 2026 · Pew Research Center, 2025"],
+      ["Creators", "Make content with AI and earn through brand partnerships, but compete with cheap synthetic posts.", "Mixed", "var(--amber)", "Partnership Ads growth, Meta Platforms, 2026b · Kirk &amp; Givi, 2025"],
+      ["Advertisers", "Buy results, not audiences, through fully automated AI campaigns, but have less insight into who they reach.", "Gains for now", "var(--teal)", "Meta Platforms, 2026b · Wernerfelt et al., 2025"],
+      ["Meta", "Earns more from fewer, older Facebook users while Instagram and WhatsApp carry the next generation.", "Gains now · exposed later", "var(--blue)", "Meta Platforms, 2026a"]];
+    R.forEach((r, i) => { const x = 90 + i * 450;
+      s.add(x, 190, `<div class="card" style="height:640px;border-top:12px solid ${r[3]}">${tape(38, i % 2 ? 3 : -3)}<div class="lab" style="color:${r[3]};font-size:18px">2031 snapshot</div><div class="h" style="font-size:52px;margin-top:8px">${r[0]}</div>` +
+        `<div class="t" style="font-size:28px;margin-top:16px;line-height:1.3">${r[1]}</div><div class="cite" style="font-size:17px;margin-top:16px">Extends: ${r[4]}</div></div>`, { w: 410, cls: `drop k-c${i}`, r: [-1.2, 1, -.8, 1.2][i] });
+      s.add(x + 26, 720, `<span class="stamp" style="font-size:26px;padding:8px 14px;border-width:5px;color:${r[3]};border-color:${r[3]};white-space:normal;line-height:1.1;max-width:350px">${r[2]}</span>`, { w: 360, cls: `slam k-n${i}`, r: [-4, 3, -3, 4][i] }); });
+    s.add(90, 880, `<div style="display:flex;align-items:center;gap:16px"><div class="lab" style="font-size:22px">Stamps: net position in 2031, consistent with our stakeholder analysis</div><span class="itag">Analysis</span></div>`, { cls: "fade k-nl" });
+    s.on(1200, ".k-k"); s.on(1600, ".k-pt");
+    R.forEach((_, i) => { s.on(2000 + i * 3600, `.k-c${i}`); s.on(4600 + i * 3600, `.k-n${i}`); });
+    s.cam(1800, { x: 1120, y: 480, z: 1.2 }, 12500, "lin");
+    s.cam(15600, { x: 960, y: 540, z: 1 }, 1600, "io"); s.on(16600, ".k-nl");
+  }},
+{ ch: CH[4], dur: 13000, at: [4, 5], bg: "grid", tr: "whip", cam0: { x: 960, y: 540, z: 1 }, src: "Projection · signposts from Pew Research Center, 2025; Kemp, 2026; RISJ, 2026; Meta Platforms, 2026a",
+  build(s) {
+    s.add(110, 110, kin("How we'll know [[which 2031 is arriving.]]", "h"), { w: 1300, cls: "k-k", style: "font-size:70px" });
+    s.add(1500, 124, `<span class="ptag">Projection · signposts</span>`, { cls: "fade k-pt" });
+    s.add(110, 292, `<div class="t" style="font-size:26px;display:flex;gap:26px"><span><b style="color:var(--teal)">■</b> The trusted utility</span><span><b style="color:var(--amber)">■</b> Profitable but ageing</span><span><b style="color:var(--red)">■</b> The synthetic feed</span></div>`, { cls: "fade k-lg" });
+    s.add(210, 598, `<div style="width:1500px;height:6px;background:var(--ink)"></div>`, { cls: "wipe k-ln" });
+    s.add(90, 578, `<div class="h" style="font-size:40px">2026</div>`, { cls: "fade k-y" }); s.add(1728, 578, `<div class="h" style="font-size:40px">2031</div>`, { cls: "fade k-y" });
+    const P = [["var(--teal)", "Teen daily use rises above 20%"], ["var(--teal)", "Irish reach stabilises or grows"], ["var(--amber)", "Meta grows while Facebook reach drifts down"], ["var(--red)", "Price per ad starts falling"],
+      ["var(--teal)", "Trust in news on social rises"], ["var(--amber)", "Users keep getting older"], ["var(--red)", "Brands pause ads over safety"], ["var(--red)", "Sharp drops in Irish reach"]];
+    P.forEach((p, i) => { const x = 230 + i * 180, up = i % 2 === 0;
+      s.add(x + 20, up ? 520 : 604, `<div style="width:5px;height:${up ? 80 : 60}px;background:${p[0]}"></div>`, { cls: `fade k-p${i}` });
+      s.add(x, up ? 370 : 664, `<div class="card" style="border-top:10px solid ${p[0]};padding:16px 18px;width:320px;font-size:25px;line-height:1.22;font-weight:500">${p[1]}</div>`, { cls: `rise k-p${i}` }); });
+    s.on(1200, ".k-k"); s.on(1900, ".k-lg"); s.on(2000, ".k-pt"); s.on(2100, ".k-ln"); s.on(2400, ".k-y");
+    s.cam(2600, { x: 520, y: 480, z: 1.3 }, 1200, "io");
+    P.forEach((_, i) => s.on(3000 + i * 900, `.k-p${i}`));
+    s.cam(3800, { x: 965, y: 470, z: 1.09 }, 6000, "io");
+    s.cam(10200, { x: 960, y: 540, z: 1 }, 1500, "io");
+  }},
+{ ch: CH[4], dur: 13000, at: [5, 6], bg: "white", tr: "whip", cam0: { x: 960, y: 540, z: 1 }, src: "Projection · verdict from the scenario analysis; evidence: Meta Platforms, 2026a, 2026b; Pew Research Center, 2025; RISJ, 2026",
+  build(s) {
+    const X0 = 170, Y0 = 170, W = 720, Hh = 680;
+    quad2x2(s, X0, Y0, W, Hh, "verdict");
+    s.add(X0 + W / 2 - 62, Y0 + Hh / 2 - 30, marker(W / 2 + 96, Hh / 2 + 40, "k-mk"), { cls: "fade k-mk" });
+    s.add(1010, 170, `<span class="stamp amber" style="font-size:52px">Verdict</span>`, { cls: "slam k-v", r: -3 });
+    s.add(1010, 290, `<div class="t" style="font-size:30px">The evidence best supports <b>Profitable but ageing.</b></div>`, { w: 840, cls: "rise k-ev" });
+    s.add(1010, 400, `<div class="lab red" style="font-size:26px">Can Facebook reinvent itself?</div>`, { cls: "fade k-qq" });
+    s.add(1010, 450, kin("[[Partly:]] it is reinventing its feed, not its audience.", "h"), { w: 840, cls: "k-ans", style: "font-size:74px" });
+    s.add(1010, 790, `<div style="display:flex;gap:14px;align-items:center"><span class="itag">Analysis</span><span class="ptag">Projection</span></div>`, { cls: "fade k-tg" });
+    s.on(1200, ".k-ax"); s.on(1300, ".k-al"); s.cls(1500, ".k-q", "in", 200);
+    s.cam(1300, { x: 620, y: 520, z: 1.2 }, 1400, "io");
+    s.on(3200, ".k-mk"); s.cls(3600, ".k-q-tr, .k-q-bl, .k-q-tl", "dimq");
+    s.cam(4300, { x: 960, y: 540, z: 1 }, 1500, "io");
+    s.on(4600, ".k-v"); s.on(5000, ".k-ev"); s.on(5800, ".k-qq"); s.on(6300, ".k-ans"); s.on(7400, ".k-tg");
+  }},
+
+/* ---------------- CH.5 IMPLICATIONS ---------------- */
+chapterShot(5, [4, 6], "Implications", "What Meta should do now, and what we still don't know."),
+{ ch: CH[5], dur: 13500, at: [1, 6], bg: "paper", tr: "whip", src: "Kirk & Givi, 2025; Ofcom, 2025; Pew Research Center, 2025; Meta Platforms, 2026b, 2026c; Johnson et al., 2023",
+  build(s) {
+    s.add(110, 100, kin("So what should Meta do?", "h"), { w: 1300, cls: "k-k", style: "font-size:96px" });
+    s.add(110, 225, `<span class="itag">Analysis</span>`, { cls: "fade k-it" });
+    const C = [["01", "Make provenance a product feature", `People mind AI less when content is factual or only AI-edited. <mark class="hl k-h0">85% want labels; only 34% have seen one.</mark>`, "Kirk &amp; Givi, 2025 · Ofcom, 2025"],
+      ["02", "Compete on utility, not attention", `Teens are not attached to Facebook, and attention-driven video brings legal risk. <mark class="hl k-h1">Groups, Marketplace &amp; Meta AI are safer bets.</mark>`, "Pew Research Center, 2025 · Meta Platforms, 2026b, 2026c"],
+      ["03", "Hedge the ad model", `For now, AI gains offset lost tracking data. But Q3 spending on data centres hit US$34.9bn. <mark class="hl k-h2">Watch price per ad and Irish reach.</mark>`, "Meta Platforms, 2026b · Johnson et al., 2023"]];
+    C.forEach((c, i) => s.add(110 + i * 570, 320, `<div class="card" style="clip-path:${torn()};padding:34px 36px 40px">${tape(40, i % 2 ? 2 : -3)}<div class="mega" style="font-size:120px;color:var(--red)">${c[0]}</div>` +
+      `<div class="h" style="font-size:46px;margin-top:16px;line-height:1.02">${c[1]}</div><div class="t" style="font-size:25px;margin-top:16px;line-height:1.35">${c[2]}</div><div class="cite">Rests on: ${c[3]}</div></div>`, { w: 530, cls: `drop k-c${i}`, r: [-1.5, 1, -1][i] }));
+    s.on(1200, ".k-k"); s.on(1700, ".k-it");
+    C.forEach((_, i) => { s.on(1600 + i * 2200, `.k-c${i}`); s.on(2900 + i * 2200, `.k-h${i}`); });
+    s.cam(1300, { x: 960, y: 560, z: 1.06 }, 12000, "lin");
+  }},
+{ ch: CH[5], dur: 9500, at: [0, 6], bg: "white", tr: "whip", cam0: { x: 960, y: 520, z: 1.2 }, src: "Evidence gaps from the poster",
+  build(s) {
+    const G = [["Facebook-only users &amp; revenue", "EU DSA user counts; Meta segment notes"], ["Irish engagement by age", "CSO; Coimisiún na Meán; GWI/Ipsos"], ["Why 13–24s prefer rivals", "Uses-and-gratifications studies"],
+      ["AI content share in feeds", "DSA audits; Meta transparency reports"], ["Irish ad spend &amp; brand safety", "IAB Ireland adspend study; WARC"], ["Irish DPC targeting effects", "DPC annual report &amp; decisions"]];
+    const items = G.map((g, i) => `<div class="k-g${i}" style="padding:24px 0;border-bottom:2px dashed #cfc8b8"><div style="position:relative;display:inline-block;font-size:44px;font-weight:700;letter-spacing:-.01em">${g[0]}<i class="redact"></i></div>` +
+      `<div style="font-size:26px;color:var(--ink2);margin-top:8px">Close via: ${g[1]}</div></div>`).join("");
+    s.add(160, 100, `<div class="doc" style="padding:56px 64px 60px">${tape(45, -2)}<div class="doc-h"><span>Case file · open questions</span><span class="doc-p" style="color:var(--red)">Unresolved</span></div><div class="doc-t" style="font-size:64px">What we don't know yet</div>` +
+      `<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:70px">${items}</div></div>`, { w: 1600, cls: "drop k-f", r: -.8 });
+    s.add(1150, 800, `<span class="stamp" style="font-size:66px;border-width:8px">Unresolved</span>`, { cls: "slam k-st", r: -7 });
+    s.on(1200, ".k-f"); G.forEach((_, i) => s.on(1800 + i * 800, `.k-g${i}`));
+    s.cam(1300, { x: 960, y: 560, z: 1.15 }, 4500, "io");
+    s.cam(6400, { x: 960, y: 500, z: 1.1 }, 1500, "io"); s.on(7200, ".k-st");
+  }},
+{ ch: CH[5], dur: 17000, at: [0, 7], bg: "dark", tr: "cut", cam0: { x: 1440, y: 535, z: 2 }, src: "Projection · fictional persona · full APA 7 reference list on the infographic",
+  build(s) {
+    s.add(1240, 90, phone(MAIRE + MAIRE, true), { w: 400, h: 850, cls: "fade k-ph" });
+    s.add(1180, 50, `<span class="ptag">Projection · 2031</span>`, { cls: "fade k-pt", r: -4 });
+    s.add(1240, 965, persona("Máire, 52, Limerick"), { cls: "fade k-ps" });
+    s.add(120, 120, `<div class="lab yel" style="font-size:24px">Facebook in 2031 · the evidence best supports</div>`, { cls: "fade k-e1" });
+    s.add(120, 165, kin("Profitable but {{ageing.}}", "h"), { w: 1060, cls: "k-e2", style: "font-size:120px" });
+    s.add(120, 420, `<div style="height:16px;background:var(--yel);width:560px"></div>`, { cls: "wipe k-e3" });
+    s.add(120, 470, `<div class="lab" style="font-size:24px">Can Facebook reinvent itself?</div><div class="h" style="font-size:54px;color:#f3eee3;margin-top:8px">Partly: it is reinventing its feed, not its audience.</div>`, { w: 1040, cls: "rise k-e4" });
+    s.add(120, 640, `<span class="itag">Analysis</span>`, { cls: "fade k-it" });
+    s.add(120, 720, `<div style="display:flex;gap:18px;align-items:center;font-size:28px;font-weight:700;color:#8f897c"><span>The trusted utility</span><span>·</span>` +
+      `<span style="background:var(--yel);color:var(--ink);padding:8px 16px">Profitable but ageing</span><span>·</span><span>The synthetic feed</span></div>`, { cls: "rise k-e6" });
+    s.add(120, 800, `<div class="h" style="font-size:80px;color:var(--yel)">Questions?</div>`, { cls: "fade k-e5" });
+    s.add(124, 912, `<div class="t" style="font-size:22px;color:#a59e90;line-height:1.35">On-screen documents summarise their sources. People shown in 2031 are fictional personas. Full APA 7 references are on the infographic.</div>`, { w: 1040, cls: "fade k-e7" });
+    s.on(100, ".k-ph"); s.on(400, ".k-pt"); s.on(400, ".k-ps");
+    s.cam(600, { x: 960, y: 540, z: 1 }, 3400, "io");
+    s.on(2400, ".k-e1"); s.on(2800, ".k-e2"); s.on(4000, ".k-e3"); s.on(4600, ".k-e4"); s.on(5600, ".k-it"); s.on(7600, ".k-e6"); s.on(9800, ".k-e5"); s.on(10200, ".k-e7");
+  }}
+];
+
+/* =====================================================================
+   ENGINE — one global clock T; camera is a pure function of T
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const MEAS = document.querySelector("#stage > svg");
+const stage = $("#stage"), view = $("#view"), world = $("#world"), streak = $("#streak"), wipeEl = $("#wipe");
+const CW = 3000, RH = 1700, OX = 1500, OY = 1000;
+const TR = { cut: [0, "lin"], whip: [1150, "whip"], glide: [1900, "io"], slow: [2900, "io"] };
+const EASE = { lin: p => p, io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, whip: p => p < .5 ? 16 * p ** 5 : 1 - Math.pow(-2 * p + 2, 5) / 2,
+  out: p => 1 - Math.pow(1 - p, 3), in: p => p * p * p,
+  drift: p => { const r = .12, v = 1 / (1 - r); return p < r ? v * p * p / (2 * r) : p > 1 - r ? 1 - v * (1 - p) ** 2 / (2 * r) : v * (p - r / 2); } };
+let T = 0, TOTAL = 0, playing = true, built = false, beats = [], tweens = [], kfs = [], chapters = [], curShot = -1, lastNow = null, lastFrame = 0;
+
+function compile() {
+  let t = 0;
+  SHOTS.forEach(S => { S.t0 = t; S.X = OX + S.at[0] * CW; S.Y = OY + S.at[1] * RH; t += S.dur;
+    if (!chapters.length || chapters[chapters.length - 1].name !== S.ch) chapters.push({ name: S.ch, t: S.t0 }); });
+  TOTAL = t;
+  chapters.forEach((c, i) => c.end = i < chapters.length - 1 ? chapters[i + 1].t : TOTAL);
+}
+
+function makeApi(S, el) {
+  const q = sel => [...el.querySelectorAll(sel)];
+  const G = t => S.t0 + t;
+  const mark = (e, tb, c) => { e.dataset.tb = tb; e.classList.add(...c.split(" ")); };
+  const api = {
+    q,
+    add: (x, y, html, o = {}) => el.insertAdjacentHTML("beforeend", H(x, y, html, o)),
+    at: (t, fn) => beats.push({ t: G(t), fn }),
+    cls: (t, sel, c, gap = 0) => {
+      const tb = G(t);
+      if (!gap) beats.push({ t: tb, fn: () => q(sel).forEach(e => mark(e, tb, c)) });
+      else beats.push({ t: tb, fn: () => q(sel).forEach((e, i) => beats.push({ t: tb + i * gap, fn: () => mark(e, tb + i * gap, c) })) });
+    },
+    on: (t, sel) => api.cls(t, sel, "in"),
+    tween: (t, dur, fn) => beats.push({ t: G(t), fn: () => tweens.push({ t0: G(t), dur, fn }) }),
+    count: (t, sel, to, o = {}) => {
+      const { dec = 0, pre = "", suf = "", dur = 1400 } = o;
+      const set = v => q(sel).forEach(e => e.textContent = pre + v.toFixed(dec) + suf);
+      set(0); api.tween(t, dur, p => set(to * (1 - Math.pow(1 - p, 3))));
+    },
+    cam: (t, o, dur = 1500, ease = "io") => kfs.push({ t: G(t), dur, ease: ease === "lin" && dur >= 2000 ? "drift" : ease, n: kfs.length,
+      to: { x: S.X + ((o.x ?? 960) - 960), y: S.Y + ((o.y ?? 540) - 540), z: o.z ?? 1, r: o.r ?? 0 } }),
+    /* camera rides the head of a line that is drawn linearly from t over dur (head ≈ 60% across the frame) */
+    follow: (t, d, dur, o = {}) => {
+      const pth = document.createElementNS("http://www.w3.org/2000/svg", "path"); pth.setAttribute("d", d); MEAS.appendChild(pth);
+      const L = pth.getTotalLength(), z = o.z || 1.3, yk = o.yk ?? .8;
+      const pos = f => { const q = pth.getPointAtLength(L * f);
+        return { x: Math.max(o.x0 ?? -1e9, Math.min(o.x1 ?? 1e9, q.x - .1 * 1920 / z)), y: 540 + (q.y - 540) * yk, z }; };
+      api.cam(t - 700, pos(0), 700, "io");
+      const n = Math.ceil(dur / 250);
+      const h = u => .5 * u + .5 * u * u * (3 - 2 * u);
+      for (let k = 1; k <= n; k++) api.cam(t + (k - 1) * dur / n, pos(h(k / n)), dur / n, "lin");
+      pth.remove();
+    }
+  };
+  return api;
+}
+
+function scraps() {
+  let h = ""; SEED = 99;
+  const HT = ["#9fb2d8", "#e7a598", "#cfc6b3", "#a9cfc4"];
+  const piece = (x, y, w, hh, rot, kind, extra = "") => {
+    let cls = "scrap " + kind, st = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w.toFixed(0)}px;height:${hh.toFixed(0)}px;transform:rotate(${rot.toFixed(1)}deg);`;
+    if (kind === "ht") st += `--c:${HT[Math.floor(rnd() * HT.length)]};`;
+    if (kind === "news" || kind === "kraft" || kind === "ht") st += `clip-path:${torn()};`;
+    return `<div class="${cls}" style="${st}${extra}"></div>`;
+  };
+  const KINDS = ["news", "grid", "ht", "kraft", "news", "stk", "grid", "news"];
+  /* framing pieces tucked under the edges of every sheet */
+  SHOTS.forEach((S, i) => {
+    if (!S.bg) return;
+    const g = S.sheet || [-70, -60, 2060, 1200], L = S.X - 960 + g[0], Tp = S.Y - 540 + g[1], W = g[2], Hh = g[3];
+    const spots = [[L - 250, Tp - 170], [L + W - 330, Tp - 210], [L + W - 210, Tp + Hh - 260], [L - 300, Tp + Hh - 300], [L + W * .45, Tp + Hh - 120]];
+    const n = 3 + (i % 3);
+    for (let k = 0; k < n; k++) {
+      const sp = spots[(k + i) % spots.length], kind = KINDS[(k * 3 + i) % KINDS.length];
+      const w = kind === "stk" ? 230 : 380 + rnd() * 260, hh = kind === "stk" ? 230 : 260 + rnd() * 220;
+      h += piece(sp[0] + rnd() * 80, sp[1] + rnd() * 60, w, hh, rnd() * 24 - 12, kind);
+    }
+    h += piece(L + W * (.2 + rnd() * .5), Tp - 40, 170, 46, rnd() * 10 - 5, "tp");
+  });
+  /* sparse filler in the open board */
+  for (let i = 0; i < 110; i++) {
+    const x = rnd() * 24000, y = rnd() * 14000;
+    if (SHOTS.some(S => Math.abs(S.X - x) < 1450 && Math.abs(S.Y - y) < 880)) continue;
+    const kind = KINDS[Math.floor(rnd() * KINDS.length)];
+    h += piece(x, y, kind === "stk" ? 220 : 300 + rnd() * 380, kind === "stk" ? 220 : 220 + rnd() * 300, rnd() * 30 - 15, kind);
+  }
+  return h;
+}
+
+/* marker loops: resize each one to the text it circles, so every circle draws cleanly */
+function fixMarks() {
+  world.querySelectorAll(".mkw").forEach(w => {
+    const old = w.querySelector(":scope > svg.mk"); if (!old) return;
+    const W = w.offsetWidth, Hh = w.offsetHeight; if (!W) return;
+    const cls = [...old.classList].filter(c => c !== "mk").join(" ");
+    const mw = Math.round(W * 1.12 + 30), mh = Math.round(Hh * 1.45 + 14), sw = Math.max(5, Math.min(8, Hh / 9));
+    w.insertAdjacentHTML("beforeend", marker(mw, mh, cls, sw).replace('style="position:static"',
+      `data-fx="1" style="position:absolute;left:${-Math.round((mw - W) / 2)}px;top:${-Math.round((mh - Hh) / 2)}px;width:${mw}px;height:${mh}px"`));
+    old.remove();
+  });
+}
+
+function buildWorld() {
+  beats = []; tweens = []; kfs = []; curShot = -1;
+  world.innerHTML = scraps();
+  SHOTS.forEach((S, i) => {
+    SEED = 11 + i * 17;
+    const el = document.createElement("div");
+    el.className = "shot" + (S.bg === "dark" ? " bg-dark" : "");
+    el.style.left = (S.X - 960) + "px"; el.style.top = (S.Y - 540) + "px";
+    if (S.bg) { const g = S.sheet || [-70, -60, 2060, 1200];
+      el.innerHTML = `<div class="sheet ${S.bg}" style="left:${g[0]}px;top:${g[1]}px;width:${g[2]}px;height:${g[3]}px;transform:rotate(${((i * 37) % 9 - 4) * .12}deg)"></div>`; }
+    world.appendChild(el);
+    S.el = el; S.vis = true;
+    const api = makeApi(S, el);
+    const tr = TR[S.tr || "whip"], k0 = kfs.length;
+    api.cam(0, S.cam0 || {}, i === 0 ? 0 : tr[0], tr[1]);
+    S.build(api);
+    /* a shot's own camera moves wait for the transition into it to finish (otherwise the camera freezes mid-flight) */
+    const te = S.t0 + (i ? tr[0] : 0);
+    kfs.slice(k0 + 1).forEach(k => { if (k.t < te) { const end = k.t + k.dur; k.t = te; k.dur = Math.max(0, end - te); } });
+    /* never let the frame sit dead: a slow push-in fills any idle tail */
+    const last = kfs.slice(k0).reduce((a, k) => k.t + k.dur >= a.t + a.dur ? k : a);
+    const endT = S.t0 + S.dur, lastEnd = last.t + last.dur;
+    if (endT - lastEnd > 2000) { const st = Math.max(lastEnd, endT - 4500);
+      kfs.push({ t: st, dur: endT - st, ease: "drift", n: kfs.length, to: { ...last.to, z: last.to.z * 1.035 } }); }
+    S.pars = [...el.querySelectorAll(".par")].map(e => ({ el: e, d: +e.dataset.d }));
+  });
+  fixMarks();
+  kfs.sort((a, b) => a.t - b.t || a.n - b.n);
+  kfs.forEach((k, i) => {
+    k.from = i ? evalKf(kfs[i - 1], k.t) : { ...k.to };
+    const d = Math.hypot(k.to.x - k.from.x, k.to.y - k.from.y);
+    k.dip = (k.ease === "whip" || k.ease === "io") && d > 1400 ? Math.min(.45, d / 9000) : 0;
+  });
+  beats.sort((a, b) => a.t - b.t);
+  built = true;
+}
+
+function evalKf(k, t) {
+  const p = k.dur ? Math.min(1, Math.max(0, (t - k.t) / k.dur)) : 1, e = EASE[k.ease](p), f = k.from, o = k.to;
+  return { x: f.x + (o.x - f.x) * e, y: f.y + (o.y - f.y) * e, r: f.r + (o.r - f.r) * e,
+    z: Math.exp(Math.log(f.z) + (Math.log(o.z) - Math.log(f.z)) * e) * (1 - k.dip * Math.sin(Math.PI * p) ** 2) };
+}
+function camAt(t) {
+  let j = -1;
+  for (let i = 0; i < kfs.length && kfs[i].t <= t; i++) j = i;
+  return j < 0 ? { ...kfs[0].to } : evalKf(kfs[j], t);
+}
+
+function runDue() {
+  let guard = 0;
+  while (beats.length && beats[0].t <= T && guard++ < 20000) {
+    const b = beats.shift(); b.fn(); beats.sort((a, b2) => a.t - b2.t);
+  }
+  tweens = tweens.filter(tw => { const p = tw.dur ? Math.min(1, Math.max(0, (T - tw.t0) / tw.dur)) : 1; tw.fn(p); return p < 1; });
+}
+
+const isUi = a => { const t = a.effect && a.effect.target; const el = t && (t.element || t); return !el || !el.closest || !!el.closest("#ui"); };
+function syncAnims() {
+  document.getAnimations().forEach(a => {
+    if (isUi(a)) return;
+    const t = a.effect.target, el = t.element || t;
+    const ti = a.effect.getComputedTiming();
+    if (world.contains(el) && ti.endTime !== Infinity) {
+      const host = el.closest("[data-tb]");
+      if (host) a.currentTime = Math.max(0, T - +host.dataset.tb); else a.finish();
+    }
+    if (!playing && a.playState === "running") a.pause();
+  });
+}
+function pauseAll() { document.getAnimations().forEach(a => { if (!isUi(a) && a.playState === "running") a.pause(); }); }
+function playAll() { document.getAnimations().forEach(a => { if (!isUi(a) && a.playState === "paused") a.play(); }); }
+
+function seek(t) {
+  t = Math.max(0, Math.min(TOTAL, t));
+  if (!built || t < T) { buildWorld(); T = 0; }
+  T = t; runDue(); syncAnims(); render();
+}
+
+function drift(t) {
+  return { x: 7 * Math.sin(t / 1900) + 3 * Math.sin(t / 830), y: 5 * Math.sin(t / 2300 + 1) + 2 * Math.sin(t / 690), r: .12 * Math.sin(t / 3700), z: 1 + .004 * Math.sin(t / 2900) };
+}
+const shotAt = t => { let j = 0; SHOTS.forEach((S, i) => { if (S.t0 <= t) j = i; }); return j; };
+const fmt = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+function render() {
+  const c = camAt(T), p = camAt(Math.max(0, T - 16));
+  const dx = (c.x - p.x) * c.z, dy = (c.y - p.y) * c.z, sp = Math.hypot(dx, dy);
+  const dr = drift(T), z = c.z * dr.z, x = c.x + dr.x / z, y = c.y + dr.y / z, r = c.r + dr.r;
+  world.style.transform = `translate(960px,540px) scale(${z.toFixed(5)}) rotate(${r.toFixed(3)}deg) translate(${(-x).toFixed(2)}px,${(-y).toFixed(2)}px)`;
+  const cut = sp > 900;
+  const bl = cut ? 0 : Math.max(0, Math.min(7, (sp - 22) / 9));
+  view.style.filter = bl > .3 ? `blur(${bl.toFixed(1)}px)` : "none";
+  const so = cut ? 0 : Math.max(0, Math.min(.5, (sp - 30) / 70));
+  let wp = -1;
+  chapters.forEach(c => { if (c.t > 0 && T > c.t - 520 && T < c.t + 520) wp = (T - c.t + 520) / 1040; });
+  if (wp < 0) wipeEl.style.display = "none";
+  else { wipeEl.style.display = "block"; wipeEl.style.transform = `translateX(${(1960 - 5200 * EASE.io(wp)).toFixed(0)}px)`; }
+  streak.style.opacity = so.toFixed(2);
+  if (so > 0) streak.style.transform = `translate(-50%,-50%) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)}deg)`;
+  const hw = 960 / z + 1900, hh = 540 / z + 1450;
+  SHOTS.forEach(S => {
+    const vis = Math.abs(S.X - x) < hw && Math.abs(S.Y - y) < hh;
+    if (vis !== S.vis) { S.vis = vis; S.el.classList.toggle("off", !vis); }
+    if (vis) { const ox = Math.max(-1100, Math.min(1100, x - S.X)), oy = Math.max(-700, Math.min(700, y - S.Y));
+      S.pars.forEach(q => q.el.style.translate = `${(ox * (1 - q.d)).toFixed(1)}px ${(oy * (1 - q.d)).toFixed(1)}px`); }
+  });
+  const si = shotAt(T);
+  if (si !== curShot) { curShot = si; const S = SHOTS[si]; $("#cap").textContent = "Source: " + S.src; $("#cap").classList.toggle("on", !!S.src); $("#chn").textContent = S.ch; }
+  $("#tc").textContent = `${fmt(T)} / ${fmt(TOTAL)}`;
+  segEls.forEach((e, i) => { const ch = chapters[i]; e.style.width = (Math.min(1, Math.max(0, (T - ch.t) / (ch.end - ch.t))) * 100).toFixed(2) + "%"; });
+  $("#bigplay").classList.toggle("on", !playing && T < 50 && !CLEAN);
+}
+
+function step(now) {
+  if (lastNow === null) lastNow = now;
+  const dt = Math.min(100, now - lastNow); lastNow = now;
+  if (playing && T < TOTAL) { T = Math.min(TOTAL, T + dt); runDue(); }
+  render();
+}
+function frame(now) { lastFrame = performance.now(); step(lastFrame); requestAnimationFrame(frame); }
+
+/* ---------------- player UI ---------------- */
+const ICON = { play: `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`, pause: `<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>` };
+let segEls = [], idleT = null, CLEAN = false;
+function setPlaying(on) {
+  if (on === playing) return;
+  if (on && T >= TOTAL) { seek(0); }
+  playing = on; on ? playAll() : pauseAll();
+  $("#pp").innerHTML = on ? ICON.pause : ICON.play;
+  const f = $("#flash"); f.innerHTML = on ? ICON.play : ICON.pause; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  showUi();
+}
+function showUi() {
+  if (CLEAN) return;
+  $("#ui").classList.add("show"); stage.classList.remove("idle");
+  clearTimeout(idleT);
+  idleT = setTimeout(() => { if (playing) { $("#ui").classList.remove("show"); stage.classList.add("idle"); } }, 2500);
+}
+function buildScrub() {
+  const sc = $("#scrub");
+  chapters.forEach(ch => { const d = document.createElement("div"); d.className = "seg"; d.style.flex = `${ch.end - ch.t} 1 0`; d.innerHTML = "<i></i>"; sc.appendChild(d); });
+  segEls = [...sc.querySelectorAll(".seg i")];
+  const tAt = e => { const r = sc.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TOTAL; };
+  let drag = false;
+  sc.addEventListener("pointerdown", e => { e.stopPropagation(); drag = true; sc.setPointerCapture(e.pointerId); seek(tAt(e)); });
+  sc.addEventListener("pointermove", e => {
+    const t = tAt(e), tip = $("#tip"), r = sc.getBoundingClientRect(), k = stage.getBoundingClientRect().width / 1920;
+    tip.style.display = "block"; tip.style.left = ((e.clientX - r.left) / k) + "px";
+    tip.textContent = `${fmt(t)} · ${chapters.filter(c => c.t <= t).pop().name}`;
+    if (drag) seek(t);
+  });
+  sc.addEventListener("pointerup", () => drag = false);
+  sc.addEventListener("pointerleave", () => $("#tip").style.display = "none");
+  $("#bar").addEventListener("click", e => e.stopPropagation());
+  $("#pp").addEventListener("click", e => { e.stopPropagation(); setPlaying(!playing); });
+  $("#fs").addEventListener("click", e => { e.stopPropagation(); toggleFs(); });
+}
+const toggleFs = () => {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  } catch (e) { /* full screen not allowed here (e.g. inside a frame) */ }
+};
+const chapterJump = dir => {
+  if (dir > 0) { const c = chapters.find(c => c.t > T + 100); seek(c ? c.t : TOTAL); }
+  else { const c = chapters.filter(c => c.t < T - 1500).pop(); seek(c ? c.t : 0); }
+};
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+}
+addEventListener("resize", fit);
+stage.addEventListener("click", e => { if (!e.target.closest("#bar")) setPlaying(!playing); });
+stage.addEventListener("mousemove", showUi);
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === " " || k === "k" || k === "K") { e.preventDefault(); setPlaying(!playing); }
+  else if (k === "ArrowRight") { e.preventDefault(); seek(T + 5000); }
+  else if (k === "ArrowLeft") { e.preventDefault(); seek(T - 5000); }
+  else if (k === "PageDown" || k === "l" || k === "L") { e.preventDefault(); chapterJump(1); }
+  else if (k === "PageUp" || k === "j" || k === "J") { e.preventDefault(); chapterJump(-1); }
+  else if (k === "Home") seek(0);
+  else if (k === "End") seek(TOTAL);
+  else if (k >= "0" && k <= "9") seek(TOTAL * (+k) / 10);
+  else if (k === "f" || k === "F") toggleFs();
+  showUi();
+});
+
+/* init — URL params: ?t=ms (start time) &p=1 (paused) &autoplay=1 &clean=1 (hide player UI) */
+const P = new URLSearchParams(location.search);
+CLEAN = P.get("clean") === "1";
+if (CLEAN) $("#ui").style.display = "none";
+compile(); buildScrub(); fit();
+(() => { /* torn edges on the paper wipe */
+  const n = 30, l = [], r = [];
+  for (let i = 0; i <= n; i++) l.push(`${(Math.sin(i * 2.7) * 9 + 10).toFixed(1)}px ${(i / n * 100).toFixed(1)}%`);
+  for (let i = n; i >= 0; i--) r.push(`calc(100% - ${(Math.cos(i * 3.1) * 9 + 10).toFixed(1)}px) ${(i / n * 100).toFixed(1)}%`);
+  wipeEl.style.clipPath = `polygon(${l.concat(r).join(",")})`;
+})();
+playing = false;
+seek(+(P.get("t") || 0));
+$("#pp").innerHTML = ICON.play;
+if (P.get("autoplay") === "1" && P.get("p") !== "1") setPlaying(true);
+showUi();
+requestAnimationFrame(frame);
+setInterval(() => { const n = performance.now(); if (n - lastFrame > 150) step(n); }, 40);
+</script>
+</body>
+</html>
